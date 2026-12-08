@@ -34,9 +34,7 @@ mapfile -t gnome_files <<<"$gnome_artifacts"
 files+=("${gnome_files[@]}")
 if [[ -n $native_dir ]]; then
   shopt -s nullglob
-  for spec in 'jc372-widgets:all' 'jc372-shrew:shrew'; do
-    name=${spec%:*}
-    scope=${spec#*:}
+  for name in jc372-widgets; do
     arch=()
     for extension in zst xz gz; do
       candidate="$native_dir/$name-$tag-1-any.pkg.tar.$extension"
@@ -49,7 +47,7 @@ if [[ -n $native_dir ]]; then
       exit 1
     fi
     files+=("${arch[@]}" "$deb" "${rpm[@]}")
-    source_files=$(scripts/package-native.sh source "$tag" dist "$scope")
+    source_files=$(scripts/package-native.sh source "$tag" dist)
     mapfile -t source_assets <<<"$source_files"
     files+=("${source_assets[@]}")
   done
@@ -66,7 +64,7 @@ notes=$(mktemp); trap 'rm -f "$notes"' EXIT
   echo "from the extracted \`widgets-installer\` directory. The checklist lets you choose which widgets to put in the KDE Plasma system tray."
   echo
   if [[ -n $native_dir ]]; then
-    echo "Native packages are available for the full collection (jc372-widgets) and Shrew alone (jc372-shrew)."
+    echo "Native packages are available for the full collection (jc372-widgets)."
     echo "See the repository's native packaging guide for install commands."
     echo
   fi

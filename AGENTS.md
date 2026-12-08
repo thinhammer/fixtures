@@ -13,7 +13,7 @@ specific to this project and wins where it is more specific.
     scripts/install.sh --link [widget...] # dev install: symlink into ~/.local/share/plasma/plasmoids
     systemctl --user restart plasma-plasmashell.service   # reload the panel after an edit
     scripts/package.sh [widget...]        # dist/<widget>-<version>.plasmoid
-    scripts/package-native.sh {source|arch|deb|rpm} TAG [out] [all|shrew]
+    scripts/package-native.sh {source|arch|deb|rpm} TAG [out]
     scripts/release.sh [--final] [--native-dir DIR] [tag]    # GitHub release with individual packages and the installer bundle
 
 `check.sh` needs a running Plasma session. Screenshots don't work from an agent under KWin (no wlr screencopy, and
@@ -37,6 +37,7 @@ the KWin screenshot D-Bus interface is restricted), so visual checks are the use
 - **Shell quoting:** commands pass through the Plasma5Support `executable` engine (`sh -c`) and often through
   `omarchy-launch-floating-terminal-with-presentation` (a second `bash -c`). Quote every user-supplied value with
   `sq()` at each level.
+- **Shrew is its own app** in `jc372/shrew`. Don't add it back here as a widget.
 - **Each widget gets its own version** in `metadata.json` `KPlugin.Version`. Bump it for every release.
 - **Adding a widget:** a new `plasmoids/<name>/` folder shows up in the installer's checklist and the release by
   itself. Its `KPlugin.Name` and `KPlugin.Description` are what users read there, so write the description
@@ -51,7 +52,7 @@ the KWin screenshot D-Bus interface is restricted), so visual checks are the use
 - A new or niche widget sets `"X-JC372-DefaultOff": "true"`: the checklist leaves it unchecked on a first
   install and a non-interactive run skips it, unless it's already installed, named, or `--all` is passed.
   New widgets start off by default until jc turns them on.
-- A widget with its own window (Shrew's dashboard) sets `"X-JC372-WindowTitle"` and `"X-JC372-WindowIcon"`:
+- A widget with its own window sets `"X-JC372-WindowTitle"` and `"X-JC372-WindowIcon"`:
   `install.sh` installs the icon as `<id>`, a hidden `<id>.desktop`, and a KWin rule (group `<id>` in
   `kwinrulesrc`, listed in `General/Order`) so plasmashell's window with that exact title shows the icon in the
   taskbar. The window's `title` and the metadata title must match.
@@ -71,7 +72,7 @@ the KWin screenshot D-Bus interface is restricted), so visual checks are the use
   the popup header (`inTray`).
 - **Two icon paths:** every icon change needs both the Nerd Font glyph (Omarchy machines) and the fallback
   (`Kirigami.Icon`, used where the font is missing, e.g. Bazzite). Test the fallback by forcing `hasNerdFont`
-  false and saving the item with `grabToImage` from `plasmawindowed`. An icon drawn in QML (Shrew's `ShrewIcon`)
+  false and saving the item with `grabToImage` from `plasmawindowed`. An icon drawn in QML
   uses no font, so it has one path; render it offscreen at 22/32/48 px on a dark and a light panel instead.
 - `check.sh` greps the journal by id and repo path; a `--link` install logs its repo path, not its id.
 - **Nothing private ships.** Packages and archives hold only git-tracked files (`git ls-files`; outside a git
@@ -117,10 +118,6 @@ the KWin screenshot D-Bus interface is restricted), so visual checks are the use
 | Widget config `showPercentage`, `showRate` (power) | true, true | what the panel label shows |
 | Widget config `autoSwitch` (power) | true | off if Plasma's Energy Saving settings should set profiles on plug/unplug |
 | Widget config `historyHours`, `graph` (power) | 1, `rate` | graph window and kind; set from the popup |
-| Widget config `startPage` (monitor) | `overview` | the tab the dashboard opens on (any page key but `diskmap`) |
-| Widget config `processView`, `coreView`, `sensorView` (monitor) | `heatmap`, `bars`, `bars` | default views; also set from the dashboard's View menu |
-| Widget config `refreshMs` (monitor) | 2000 | sampling interval while the dashboard is open |
-| Widget config `hiddenSensors` (monitor) | empty | temperature sensors (display names) left out of every view and the alert; written by the dashboard's Hide/Show |
 | `XDG_DATA_HOME` | `~/.local/share` | where `install.sh` installs widgets |
 | `AGENTS_MODE` | auto | set to `kde` to force the bundled scripts on an Omarchy machine |
 

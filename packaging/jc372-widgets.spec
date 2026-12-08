@@ -10,13 +10,10 @@ BuildRequires:  jq
 Requires:       plasma-workspace >= 6
 Requires:       plasma5support
 Requires:       python3
-%if "%{package_scope}" == "all"
 Requires:       jq
 Requires:       libnotify
 Requires:       upower
-%endif
 Conflicts:      %{other_package}
-Recommends:     udisks2
 
 %description
 %{package_description}.
@@ -25,10 +22,8 @@ Recommends:     udisks2
 %autosetup -n %{source_prefix}-%{version}
 
 %install
-bash packaging/install-files.sh "%{buildroot}" %{package_scope}
+bash packaging/install-files.sh "%{buildroot}"
 
 %files
 %license LICENSE
 /usr/share/plasma/plasmoids/com.github.jc372.*
-/usr/share/icons/hicolor/scalable/apps/com.github.jc372.monitor.svg
-/usr/share/applications/com.github.jc372.monitor.desktop

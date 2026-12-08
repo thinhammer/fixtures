@@ -1,6 +1,6 @@
 # Widgets
 
-**Desktop widgets for KDE Plasma 6 and GNOME Shell.** Add live system details, battery controls, AI agent usage, and network tools to your desktop panel.
+**Desktop widgets for KDE Plasma 6 and GNOME Shell.** Add battery controls, AI agent usage, and network tools to your desktop panel.
 
 [Downloads](#downloads) · [Install on KDE Plasma](#install-on-kde-plasma) · [Install on GNOME Shell](#install-on-gnome-shell) · [Widgets](#whats-included)
 
@@ -8,7 +8,6 @@
 
 | Widget | KDE Plasma 6 | GNOME Shell 51 | Notes |
 | --- | --- | --- | --- |
-| Shrew | Yes | Preview | GNOME dashboard needs PySide6 |
 | Agents | Yes | Preview | GNOME preview lacks account management, local models and preferences |
 | Power | Yes | Preview | GNOME preview lacks automatic profile switching |
 | Tailscale | Yes | Preview | GNOME preview lacks Taildrop |
@@ -28,9 +27,9 @@
 | Debian 13 KDE (x86-64), native package | 6.3.6 |
 | Bazzite 45 KDE (Kinoite, x86-64), package inspection | 6.8.3 |
 
-Confirmed on the ASUS Zenbook A16 with Snapdragon X2 Elite, on CachyOS (KWin Wayland) with the per-user installer bundle and with the native Arch package, on Fedora 44 KDE with the native RPM, and on Debian 13 KDE with the native .deb. Shrew reads both adapters on dual-GPU machines: Intel + NVIDIA on the CachyOS desktop and Radeon 680M + NVIDIA RTX 3070 Ti on the Legion laptop, each with live load, clock, temperature, power and VRAM. See the [test notes](docs/STATE.md#tested-on) for feature coverage.
+Confirmed on the ASUS Zenbook A16 with Snapdragon X2 Elite, on CachyOS (KWin Wayland) with the per-user installer bundle and with the native Arch package, on Fedora 44 KDE with the native RPM, and on Debian 13 KDE with the native .deb. See the [test notes](docs/STATE.md#tested-on) for feature coverage.
 
-On Bazzite 45 KDE (Kinoite), Plasma 6.8.3, the Shrew `2026.11.28-1` Arch archive and its metadata were readable. The `pacman -U` test could not run because the host had no `pacman` and no Arch test environment was available. Installation with pacman remains unverified. For a per-user Plasma install on Bazzite, see the [installer bundle](#installer-bundle).
+For a per-user Plasma install on Bazzite, see the [installer bundle](#installer-bundle).
 
 On an Omarchy installation, compatible widgets share Omarchy's data and settings. On other KDE Plasma installations, Agents uses bundled collectors and KDE desktop helpers. Omarchy Update requires Omarchy and is only offered there. Widgets is an independent project inspired in part by Omarchy.
 
@@ -46,11 +45,7 @@ The GNOME release targets Shell 51. [GNOME features and requirements](gnome/READ
 
 The screenshots and detailed feature descriptions below are for KDE Plasma. See the GNOME guide for current feature coverage.
 
-### Shrew
-
-A live dashboard for your whole computer. The tray shrew's whiskers track CPU and memory use, and the icon changes color at a temperature limit. Open it for live charts, process heatmaps, per-core and per-GPU activity, battery and power history, network traffic, fans, and temperature sensors (click one that reports nonsense, such as an unconnected motherboard header, to hide it). Storage covers disk activity, a browsable disk map, and SMART drive health when UDisks exposes it. The System tab gathers hardware, firmware, kernel, and desktop details with a **Copy details** action. Requires Python 3.
-
-![Shrew dashboard showing a computer summary, usage charts, disk activity, network traffic, and temperature](docs/screenshots/shrew-overview.png)
+Looking for Shrew, the system monitor? It's now [its own app](https://github.com/jc372/shrew).
 
 [Screenshot gallery](docs/screenshots/README.md) · [Power](docs/screenshots/README.md#power) · [Tailscale](docs/screenshots/README.md#tailscale) · [Agents](docs/screenshots/README.md#agents)
 
@@ -174,7 +169,6 @@ Choose the ZIPs for the widgets you want from the Assets section of a
 | Power | `power@jc372.github.io.shell-extension.zip` |
 | Tailscale | `tailscale@jc372.github.io.shell-extension.zip` |
 | Omarchy Update | `update@jc372.github.io.shell-extension.zip` |
-| Shrew | `monitor@jc372.github.io.shell-extension.zip` |
 
 From a source checkout, `./scripts/package-gnome.sh` builds these same ZIPs in `dist/`.
 
@@ -205,11 +199,11 @@ cd widgets-installer
 
 The checklist reads each widget's name, description, version, and requirements from its metadata. Use **↑/↓** or **j/k** to move, **Space** or a number to toggle, **a** for all available widgets, **n** for none, **Enter** to install, or **q** to quit. Entries with a missing required command are disabled.
 
-On a first run, available widgets are selected by default except Shrew and Quick Wheel, which you can tick. On later interactive runs, installed widgets are preselected. Unticking an installed widget leaves it installed. The installer applies changes for your user, enables the selected widgets in the system tray, and reloads Plasma once. Re-running it from a newer bundle upgrades the selected widgets and keeps your tray visibility preferences.
+On a first run, available widgets are selected by default except Quick Wheel, which you can tick. On later interactive runs, installed widgets are preselected. Unticking an installed widget leaves it installed. The installer applies changes for your user, enables the selected widgets in the system tray, and reloads Plasma once. Re-running it from a newer bundle upgrades the selected widgets and keeps your tray visibility preferences.
 
 - `./scripts/install.sh --list` shows all widgets and their availability.
-- `./scripts/install.sh monitor power` installs Shrew and Power directly. Use the widget names in parentheses from `--list`.
-- `./scripts/install.sh --all` installs every available widget, including Shrew.
+- `./scripts/install.sh agents power` installs Agents and Power directly. Use the widget names in parentheses from `--list`.
+- `./scripts/install.sh --all` installs every available widget, including Quick Wheel.
 - `--panel` puts selected widgets directly on the first panel. `--no-panel` keeps the current placement.
 - Without a terminal, the default selection includes the first-install defaults and already-installed widgets.
 

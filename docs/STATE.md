@@ -233,7 +233,9 @@ Quick Wheel 1.2.1 uses the shared pages from Agents 1.3.1 (merged with main's 1.
 
 ## In flight
 
-- Nothing.
+- **Shrew widget removed** (2026-12-08): the Plasma widget, GNOME extension and `jc372-shrew` packages are gone from
+  `main`. Shrew is the standalone app in `jc372/shrew`. Notes above and below about System Monitor, Owl and Shrew are
+  history. Releases up to 2026.11.28 still contain the widget.
 
 ## Known problems
 
@@ -250,10 +252,6 @@ Quick Wheel 1.2.1 uses the shared pages from Agents 1.3.1 (merged with main's 1.
   `dbus-monitor` can't subscribe on the system bus as a normal user.
 - power: switching profiles from the popup, the graph's look and the hour buttons haven't been tried.
 - power: Plasma's own battery icon is still in the system tray. Both can be shown.
-- shrew: on a machine with the `vkms` module loaded, `/sys/class/drm` exposes a virtual adapter that the GPU page
-  lists as `faux_driver` next to the real GPUs. Filtering DRM devices without a PCI address would drop it.
-- shrew: brightness/temperature for an Intel iGPU is thin on CachyOS (no `gpu_busy_percent`, no hwmon entry), so the
-  iGPU card shows clock and max clock only while the NVIDIA card on the same box shows the full set.
 - The Debian 13 test guest has no working GL: plasmashell runs, `kscreen-doctor` reports Output Virtual-1 enabled at
   1280x800, but `libEGL` cannot create a dri2 screen and both QEMU `screendump` and `ffmpeg -f kmsgrab` return black.
   Debian coverage is install + data only; capture the dashboard on real hardware.
@@ -267,7 +265,7 @@ Quick Wheel 1.2.1 uses the shared pages from Agents 1.3.1 (merged with main's 1.
 - Later: install and run models from the widget (Omarchy's `omarchy-local-ai` catalog, GPU machines only), and pi
   as an alternative to opencode for local models.
 - First public release: use `scripts/release.sh --native-dir DIR` to attach the individual widgets,
-  the per-user installer and the Arch, Debian and Fedora packages for Shrew and the collection.
+  the per-user installer and the Arch, Debian and Fedora packages for the collection.
   See [the packaging reference](../packaging/README.md) for the KDE Store, AUR and binary repository routes.
   CachyOS testing was reported by jc. Its Plasma version and feature coverage are pending in the test log.
 
