@@ -8,6 +8,7 @@
 #   scripts/install.sh --all         every widget this machine can run, without asking, including
 #                                    the ones that are off by default
 #   scripts/install.sh agents 3      only the named or numbered widget(s), without asking
+#   scripts/install.sh --check       check required commands without changing anything
 #   scripts/install.sh --list        list the widgets, numbered, with what each one does
 #   scripts/install.sh --panel       put them directly on the first panel instead of the tray
 #   scripts/install.sh --no-panel    install without touching the tray or panel
@@ -23,7 +24,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-link=false panel=true place=tray all=false list_only=false args=()
+link=false panel=true place=tray all=false list_only=false check_only=false args=()
 for a in "$@"; do
   case $a in
     --link) link=true ;;
@@ -31,15 +32,68 @@ for a in "$@"; do
     --panel) place=panel ;;
     --all|-a|-y) all=true ;;
     --list|-l) list_only=true ;;
-    -h|--help) sed -n '2,22p' "$0"; exit 0 ;;
+    --check) check_only=true ;;
+    -h|--help) sed -n '2,23p' "$0"; exit 0 ;;
     -*) echo "install.sh: unknown option $a (see --help)" >&2; exit 1 ;;
     *) args+=("$a") ;;
   esac
 done
 
-for cmd in kpackagetool6 jq; do
-  command -v $cmd >/dev/null || { echo "install.sh: $cmd is missing (Plasma 6 and jq are required)" >&2; exit 1; }
+# Keep widget installation unprivileged; only the optional jq package install uses sudo.
+if (( EUID == 0 )) && ! $check_only && ! $list_only; then
+  echo "install.sh: run as your normal desktop user, not root." >&2
+  exit 1
+fi
+
+missing=()
+for cmd in kpackagetool6 plasmashell jq; do
+  command -v "$cmd" >/dev/null || missing+=("$cmd")
 done
+
+jq_install=()
+# Detect immutable systems before checking their underlying package manager.
+if command -v rpm-ostree >/dev/null && [[ -e /run/ostree-booted ]]; then
+  jq_install=(rpm-ostree install jq)
+elif command -v pacman >/dev/null; then
+  jq_install=(sudo pacman -S --needed jq)
+elif command -v apt-get >/dev/null; then
+  jq_install=(sudo apt-get install jq)
+elif command -v dnf >/dev/null; then
+  jq_install=(sudo dnf install jq)
+elif command -v zypper >/dev/null; then
+  jq_install=(sudo zypper install jq)
+fi
+
+if (("${#missing[@]}")); then
+  printf 'install.sh: missing required commands: %s\n' "${missing[*]}" >&2
+  if ! command -v kpackagetool6 >/dev/null || ! command -v plasmashell >/dev/null; then
+    echo "Install KDE Plasma 6 using your distribution's instructions first." >&2
+    exit 1
+  fi
+  if (("${#jq_install[@]}" == 0)); then
+    echo "Install jq using your distribution's package manager and rerun." >&2
+    exit 1
+  fi
+  printf 'To install jq: %s\n' "${jq_install[*]}" >&2
+  if $check_only || $list_only || [[ ! -t 0 || ! -t 1 ]] || [[ ${jq_install[0]} == rpm-ostree ]]; then
+    echo "Install jq manually and rerun (reboot if required)." >&2
+    exit 1
+  fi
+  if ! command -v sudo >/dev/null; then
+    echo "sudo is unavailable; ask your administrator to install jq." >&2
+    exit 1
+  fi
+  read -r -p "Install jq now? [y/N] " answer || answer=
+  case $answer in
+    y|Y|yes|YES) "${jq_install[@]}" || { echo "jq installation failed; rerun after installing it manually." >&2; exit 1; } ;;
+    *) echo "Nothing installed. Rerun after installing jq." >&2; exit 1 ;;
+  esac
+  command -v jq >/dev/null || { echo "jq is still unavailable." >&2; exit 1; }
+fi
+if $check_only; then
+  echo "Required commands available: kpackagetool6, plasmashell, jq."
+  exit 0
+fi
 
 data_home="${XDG_DATA_HOME:-$HOME/.local/share}"
 
