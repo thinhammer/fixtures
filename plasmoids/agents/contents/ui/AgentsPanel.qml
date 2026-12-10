@@ -447,7 +447,9 @@ Item {
                                 Image {
                                     property var candidates: agentsController.iconFor("local")
                                     property int idx: 0
-                                    source: candidates[idx]
+                                    // A new list (the theme changed) starts over; past its end there is no image, not "undefined".
+                                    onCandidatesChanged: idx = 0
+                                    source: candidates[idx] || ""
                                     onStatusChanged: if (status === Image.Error && idx + 1 < candidates.length) idx++
                                     sourceSize: Qt.size(Kirigami.Units.iconSizes.smallMedium, Kirigami.Units.iconSizes.smallMedium)
                                     Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
@@ -516,7 +518,9 @@ Item {
                         Image {
                             property var candidates: agentsController.iconFor(line.agentId)
                             property int idx: 0
-                            source: candidates[idx]
+                            // A new list (the theme changed) starts over; past its end there is no image, not "undefined".
+                            onCandidatesChanged: idx = 0
+                            source: candidates[idx] || ""
                             onStatusChanged: if (status === Image.Error && idx + 1 < candidates.length) idx++
                             sourceSize: Qt.size(Kirigami.Units.iconSizes.smallMedium, Kirigami.Units.iconSizes.smallMedium)
                             Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
@@ -803,7 +807,9 @@ Item {
                                         Image {
                                             property var candidates: agentsController.iconFor(tile.modelData.icon || tile.modelData.id)
                                             property int idx: 0
-                                            source: candidates[idx]
+                                            // A new list (the theme changed) starts over; past its end there is no image, not "undefined".
+                                            onCandidatesChanged: idx = 0
+                                            source: candidates[idx] || ""
                                             onStatusChanged: if (status === Image.Error && idx + 1 < candidates.length) idx++
                                             sourceSize: Qt.size(Kirigami.Units.iconSizes.medium, Kirigami.Units.iconSizes.medium)
                                             Layout.preferredWidth: Kirigami.Units.iconSizes.medium
