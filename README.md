@@ -155,7 +155,7 @@ The Earth, black hole, nebula, starship, and destination artwork were generated 
 
 | Desktop | Download |
 | --- | --- |
-| KDE Plasma 6 | [Installer bundle](https://github.com/jc372/widgets/releases/download/2026.11.28/widgets-installer.tar.gz) |
+| KDE Plasma 6 | [Current main source archive (fresh-install fix)](https://github.com/jc372/widgets/archive/refs/heads/main.tar.gz) · [Older release bundle (2026.11.28)](https://github.com/jc372/widgets/releases/download/2026.11.28/widgets-installer.tar.gz) |
 | GNOME Shell 51 (preview) | [GNOME extension ZIPs](#gnome-extension-zips) |
 
 ### GNOME extension ZIPs
@@ -189,13 +189,23 @@ See the [GNOME guide](gnome/README.md) for dependencies and feature coverage.
 
 ### Installer bundle
 
-Extract the archive and run the installer from a terminal in your Plasma session. It requires Bash, `jq`, and Plasma's `kpackagetool6`. The archive contains the installer and the widget files.
+Extract the archive and run the installer from a terminal in your Plasma session. It requires Bash, `jq`, and Plasma 6 (`kpackagetool6` and `plasmashell`). The current main installer offers to install missing `jq` on supported distributions with your approval. Use the current main source archive to test this fix; the older release bundle does not contain it. Both archives contain the installer and widget files.
 
 ```sh
 tar -xzf widgets-installer.tar.gz
 cd widgets-installer
 ./scripts/install.sh
 ```
+
+For the current main source archive (normally downloaded as `widgets-main.tar.gz`), use:
+
+```sh
+tar -xzf widgets-main.tar.gz
+cd widgets-main
+./scripts/install.sh
+```
+
+- `./scripts/install.sh --check` checks the current main installer's required commands without changing anything.
 
 The checklist reads each widget's name, description, version, and requirements from its metadata. Use **↑/↓** or **j/k** to move, **Space** or a number to toggle, **a** for all available widgets, **n** for none, **Enter** to install, or **q** to quit. Entries with a missing required command are disabled.
 
