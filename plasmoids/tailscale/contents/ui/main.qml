@@ -116,6 +116,10 @@ PlasmoidItem {
             if (source === root.fullCmd || source === root.lightCmd) {
                 try {
                     var next = JSON.parse(data.stdout)
+                    // Not installed or no daemon: state.sh prints only installed/backend. Give the popup the
+                    // empty parts it reads, so it shows blanks instead of TypeErrors.
+                    next.self = next.self || {}; next.tailnet = next.tailnet || {}
+                    next.peers = next.peers || []; next.accounts = next.accounts || []
                     if (source === root.lightCmd && root.ts.peers) { next.peers = root.ts.peers; next.accounts = root.ts.accounts }
                     root.ts = next; root.loaded = true
                     root.addTraffic(next)
