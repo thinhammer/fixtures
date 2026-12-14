@@ -5,6 +5,7 @@ import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
 
 KCM.SimpleKCM {
+    property alias cfg_autoUpdateAgents: autoUpdates.checked
     property int cfg_refreshIntervalSec
     property var cfg_hiddenAgents
 
@@ -23,6 +24,11 @@ KCM.SimpleKCM {
             opacity: 0.7
             wrapMode: Text.Wrap
             Layout.maximumWidth: Kirigami.Units.gridUnit * 22
+        }
+        QQC2.CheckBox {
+            id: autoUpdates
+            Kirigami.FormData.label: i18n("Agent updates:")
+            text: i18n("Automatically update agent CLIs daily with mise")
         }
         QQC2.Button {
             Kirigami.FormData.label: i18n("Hidden agents:")

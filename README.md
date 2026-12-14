@@ -72,6 +72,10 @@ and the rest Omarchy supports), modelled on Omarchy's Agents bar panel.
   fetch and install. It's passed at launch; your `~/.codex/config.toml` isn't changed.
 - **Add an agent (＋):** Omarchy's subscription and pay-as-you-go tiles. Picking one runs
   `omarchy-agent-account-add` in Omarchy's terminal, which handles the browser, codes and keys.
+- **Automatic updates (Plasma):** Agents checks daily for updates to installed global agent CLIs
+  configured as `latest` in mise. Disable this under *Configure Agents → General → Agent updates*.
+  Usage checks continue independently. The installer prints the mise path so you can run it even
+  when your shell cannot find it (usually `~/.local/bin/mise ls`).
 - **Local models:** under ＋ → *Use a local model server*, point the widget at a model server you already run:
   llama.cpp's `llama-server`, Ollama, LM Studio, vLLM or any OpenAI-compatible endpoint. Servers on the usual
   ports (8080, 11434, 1234, 8000) are found automatically; for any other, enter its address and pick a model.
@@ -80,8 +84,8 @@ and the rest Omarchy supports), modelled on Omarchy's Agents bar panel.
   Servers are saved in `~/.config/com.github.jc372.agents/local-models.json`.
 
 **Data:** the widget runs `omarchy-agent-usage-update` every 15 minutes (every 3 minutes when a limit is near 90%).
-It draws the records that command writes to `~/.local/state/omarchy/agents/usage/`. The widget keeps no data of its
-own except which agents you've hidden.
+It draws the records that command writes to `~/.local/state/omarchy/agents/usage/`. It stores hidden agents in Plasma settings
+and caches the last successful CLI update check.
 
 **Requirements:** Plasma 6, `jq`, `python3` (3.11 or newer) and `notify-send`. `gtk-launch` is needed for the
 desktop-app button. Without Omarchy you also need the agent CLIs you use (`claude`, `codex`, ...). The panel uses

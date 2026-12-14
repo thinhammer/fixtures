@@ -56,6 +56,7 @@ fi
 case ${1:-} in
   use|install|u|i)
     "$real" "$@" || exit
+    printf 'mise: %s (run %q ls to list tools)\n' "$real" "$real"
     "$real" reshim >/dev/null 2>&1 || true
     exit 0 ;;
 esac

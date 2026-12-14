@@ -4,6 +4,8 @@ As of: 2026-11-27
 
 ## Working
 
+- **Agents 1.3.4** updates installed global mise agent CLIs tracking latest daily by default.
+  General settings can disable updates. The widget installer and KDE CLI setup print the mise path.
 - **Pixel Voyage 2.0.0** is a standalone KDE Plasma 6 lock-screen wallpaper under
   `wallpapers/pixel-voyage/`. Its 96-second loop includes a synchronized constellation barrage, a rotating
   Earth fracture, galaxy bursts, and a starship jump to warp. On Bazzite 45 with Plasma 6.8.3, a clean per-user

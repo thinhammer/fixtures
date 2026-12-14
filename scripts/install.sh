@@ -252,6 +252,9 @@ for dir in "${selected_dirs[@]}"; do
     kpackagetool6 -t "$type" -i "$dir" >/dev/null || { echo "failed     $id (kpackagetool6 -i)" >&2; continue; }
     echo "installed  $id $(jq -r .KPlugin.Version "$dir/metadata.json")"
   fi
+  if [[ $id == com.github.jc372.agents ]]; then
+    bash "$dir/contents/code/upgrade.sh" --location
+  fi
   case $type in
     Plasma/Applet) ids+=("$id") ;;
     Plasma/Wallpaper) wallpaper_titles+=("$(jq -r .KPlugin.Name "$dir/metadata.json")") ;;

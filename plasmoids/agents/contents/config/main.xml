@@ -4,6 +4,7 @@
       xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
   <kcfgfile name=""/>
   <group name="General">
+    <entry name="autoUpdateAgents" type="Bool"><default>true</default></entry>
     <entry name="refreshIntervalSec" type="Int"><default>900</default></entry>
     <!-- Agents removed from the widget; signing in to one again shows it. -->
     <entry name="hiddenAgents" type="StringList"><default></default></entry>

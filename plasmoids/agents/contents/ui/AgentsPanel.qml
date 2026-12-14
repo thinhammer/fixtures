@@ -34,6 +34,7 @@ Item {
     // Every Omarchy command goes through run.sh, which picks the machine's Omarchy
     // or the bundled copies (see code/env.sh).
     readonly property string runSh: sq(codeDir + "run.sh") + " "
+    readonly property string upgradeCmd: "bash " + sq(codeDir + "upgrade.sh")
     readonly property string updateCmd: runSh + "omarchy-agent-usage-update"
     readonly property string forceCmd: runSh + "'omarchy-agent-usage-update --force'"
     readonly property string assets: assetsDir
@@ -312,6 +313,8 @@ Item {
             } else if (source.indexOf(agentsController.localSh + "probe ") === 0) {
                 agentsController.probing = false
                 try { agentsController.probeResult = JSON.parse(data.stdout) } catch (e) { agentsController.probeResult = { online: false, models: [] } }
+            } else if (source === agentsController.upgradeCmd) {
+                if (data["exit code"] !== 0) console.warn("agents: CLI upgrade failed", data.stderr)
             } else if (source === agentsController.updateCmd || source === agentsController.forceCmd) {
                 agentsController.updating = false
                 if (data["exit code"] !== 0) console.warn("agents: updater failed", data.stderr)
@@ -324,6 +327,13 @@ Item {
         }
     }
 
+    Timer {   // Retry failures hourly. The helper remembers successful checks across restarts.
+        interval: 3600000
+        running: agentsController.keepUpdated && agentsController.settings.autoUpdateAgents
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: exec.run(agentsController.upgradeCmd)
+    }
     Timer {   // the updater; tighter near a limit, like Omarchy's panel
         interval: (agentsController.nearLimit ? Math.min(180, agentsController.settings.refreshIntervalSec)
                                   : Math.max(30, agentsController.settings.refreshIntervalSec)) * 1000
