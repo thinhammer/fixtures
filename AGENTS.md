@@ -1,8 +1,8 @@
-# Widgets — agent instructions
+# Fixtures — agent instructions
 
-Widgets is a collection of KDE Plasma 6 widgets maintained by jc. Several widgets are inspired by Omarchy
+Fixtures is a collection of KDE Plasma 6 widgets maintained by jc. Several widgets are inspired by Omarchy
 and reuse its scripts when available. The current checkout uses the GitHub repository
-`jc372/widgets`.
+`thinhammer/fixtures`.
 
 Shared rules for all projects come from the AIShare `RULES.md` in your user-level context. This file adds only what is
 specific to this project and wins where it is more specific.
@@ -37,7 +37,7 @@ the KWin screenshot D-Bus interface is restricted), so visual checks are the use
 - **Shell quoting:** commands pass through the Plasma5Support `executable` engine (`sh -c`) and often through
   `omarchy-launch-floating-terminal-with-presentation` (a second `bash -c`). Quote every user-supplied value with
   `sq()` at each level.
-- **Shrew is its own app** in `jc372/shrew`. Don't add it back here as a widget.
+- **Shrew is its own app** in `thinhammer/shrew`. Don't add it back here as a widget.
 - **Each widget gets its own version** in `metadata.json` `KPlugin.Version`. Bump it for every release.
 - **Adding a widget:** a new `plasmoids/<name>/` folder shows up in the installer's checklist and the release by
   itself. Its `KPlugin.Name` and `KPlugin.Description` are what users read there, so write the description

@@ -236,7 +236,7 @@ Quick Wheel 1.2.1 uses the shared pages from Agents 1.3.1 (merged with main's 1.
 ## In flight
 
 - **Shrew widget removed** (2026-12-08): the Plasma widget, GNOME extension and `jc372-shrew` packages are gone from
-  `main`. Shrew is the standalone app in `jc372/shrew`. Notes above and below about System Monitor, Owl and Shrew are
+  `main`. Shrew is the standalone app in `thinhammer/shrew`. Notes above and below about System Monitor, Owl and Shrew are
   history. Releases up to 2026.11.28 still contain the widget.
 
 ## Known problems

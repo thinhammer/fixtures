@@ -2,7 +2,7 @@
   "KPlugin": {
     "Authors": [
       {
-        "Name": "jc372"
+        "Name": "thinhammer"
       }
     ],
     "Category": "System Information",
@@ -12,8 +12,8 @@
     "License": "MIT",
     "Name": "Quick Wheel",
     "Version": "1.2.1",
-    "BugReportUrl": "https://github.com/jc372/widgets/issues",
-    "Website": "https://github.com/jc372/widgets"
+    "BugReportUrl": "https://github.com/thinhammer/fixtures/issues",
+    "Website": "https://github.com/thinhammer/fixtures"
   },
   "KPackageStructure": "Plasma/Applet",
   "X-Plasma-API-Minimum-Version": "6.0",

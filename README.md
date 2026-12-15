@@ -1,6 +1,6 @@
-# Widgets
+# Fixtures
 
-**Desktop widgets for KDE Plasma 6 and GNOME Shell.** Add battery controls, AI agent usage, and network tools to your desktop panel.
+**Fixtures**: desktop widgets for KDE Plasma 6 and GNOME Shell. Formerly called Widgets; old links redirect here. Add battery controls, AI agent usage, and network tools to your desktop panel.
 
 [Downloads](#downloads) · [Install on KDE Plasma](#install-on-kde-plasma) · [Install on GNOME Shell](#install-on-gnome-shell) · [Widgets](#whats-included)
 
@@ -31,7 +31,7 @@ Confirmed on the ASUS Zenbook A16 with Snapdragon X2 Elite, on CachyOS (KWin Way
 
 For a per-user Plasma install on Bazzite, see the [installer bundle](#installer-bundle).
 
-On an Omarchy installation, compatible widgets share Omarchy's data and settings. On other KDE Plasma installations, Agents uses bundled collectors and KDE desktop helpers. Omarchy Update requires Omarchy and is only offered there. Widgets is an independent project inspired in part by Omarchy.
+On an Omarchy installation, compatible widgets share Omarchy's data and settings. On other KDE Plasma installations, Agents uses bundled collectors and KDE desktop helpers. Omarchy Update requires Omarchy and is only offered there. Fixtures is an independent project inspired in part by Omarchy.
 
 ## GNOME Shell compatibility
 
@@ -45,7 +45,7 @@ The GNOME release targets Shell 51. [GNOME features and requirements](gnome/READ
 
 The screenshots and detailed feature descriptions below are for KDE Plasma. See the GNOME guide for current feature coverage.
 
-Looking for Shrew, the system monitor? It's now [its own app](https://github.com/jc372/shrew).
+Looking for Shrew, the system monitor? It's now [its own app](https://github.com/thinhammer/shrew).
 
 [Screenshot gallery](docs/screenshots/README.md) · [Power](docs/screenshots/README.md#power) · [Tailscale](docs/screenshots/README.md#tailscale) · [Agents](docs/screenshots/README.md#agents)
 
@@ -159,13 +159,13 @@ The Earth, black hole, nebula, starship, and destination artwork were generated 
 
 | Desktop | Download |
 | --- | --- |
-| KDE Plasma 6 | [Current main source archive (fresh-install fix)](https://github.com/jc372/widgets/archive/refs/heads/main.tar.gz) · [Older release bundle (2026.11.28)](https://github.com/jc372/widgets/releases/download/2026.11.28/widgets-installer.tar.gz) |
+| KDE Plasma 6 | [Current main source archive (fresh-install fix)](https://github.com/thinhammer/fixtures/archive/refs/heads/main.tar.gz) · [Older release bundle (2026.11.28)](https://github.com/thinhammer/fixtures/releases/download/2026.11.28/widgets-installer.tar.gz) |
 | GNOME Shell 51 (preview) | [GNOME extension ZIPs](#gnome-extension-zips) |
 
 ### GNOME extension ZIPs
 
 Choose the ZIPs for the widgets you want from the Assets section of a
-[release that includes GNOME packages](https://github.com/jc372/widgets/releases).
+[release that includes GNOME packages](https://github.com/thinhammer/fixtures/releases).
 
 | Widget | File |
 | --- | --- |
@@ -201,11 +201,11 @@ cd widgets-installer
 ./scripts/install.sh
 ```
 
-For the current main source archive (normally downloaded as `widgets-main.tar.gz`), use:
+For the current main source archive (normally downloaded as `fixtures-main.tar.gz`), use:
 
 ```sh
-tar -xzf widgets-main.tar.gz
-cd widgets-main
+tar -xzf fixtures-main.tar.gz
+cd fixtures-main
 ./scripts/install.sh
 ```
 

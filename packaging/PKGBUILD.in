@@ -1,14 +1,16 @@
-pkgname=@PACKAGE@
+pkgname=fixtures
 pkgver=@VERSION@
 pkgrel=1
 pkgdesc='@DESCRIPTION@'
 arch=('any')
-url='https://github.com/jc372/widgets'
+url='https://github.com/thinhammer/fixtures'
 license=('MIT')
 depends=('plasma-workspace>=6' @DEPENDS@)
 makedepends=('jq')
 optdepends=(@OPTIONAL@)
-conflicts=('@CONFLICT@')
+provides=(jc372-widgets)
+conflicts=(jc372-widgets '@CONFLICT@')
+replaces=(jc372-widgets '@CONFLICT@')
 source=("${url}/releases/download/${pkgver}/@SOURCE@-${pkgver}.tar.gz")
 sha256sums=('@SHA256@')
 

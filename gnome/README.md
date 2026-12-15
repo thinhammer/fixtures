@@ -4,7 +4,7 @@ These preview extensions target GNOME Shell 51. The release ZIPs passed installa
 loading on GNOME Shell 51.1 (Fedora 45 ARM64, Wayland).
 
 Choose the [GNOME extension ZIPs](../README.md#gnome-extension-zips) and follow
-the [GNOME install instructions](../README.md#install-on-gnome-shell). From a complete Widgets checkout,
+the [GNOME install instructions](../README.md#install-on-gnome-shell). From a complete Fixtures checkout,
 `./scripts/package-gnome.sh` builds the same ZIPs in `dist/`.
 
 For development, install from the checkout:

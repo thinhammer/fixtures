@@ -2,10 +2,10 @@
   "KPlugin": {
     "Authors": [
       {
-        "Name": "jc372"
+        "Name": "thinhammer"
       }
     ],
-    "BugReportUrl": "https://github.com/jc372/widgets/issues",
+    "BugReportUrl": "https://github.com/thinhammer/fixtures/issues",
     "Category": "System Information",
     "Description": "Battery charge, power draw with history, and per-power-source profiles for KDE Plasma (uses Omarchy's scripts when installed)",
     "Icon": "battery-profile-balanced",
@@ -13,7 +13,7 @@
     "License": "MIT",
     "Name": "Power",
     "Version": "1.3.1",
-    "Website": "https://github.com/jc372/widgets"
+    "Website": "https://github.com/thinhammer/fixtures"
   },
   "KPackageStructure": "Plasma/Applet",
   "X-Plasma-API-Minimum-Version": "6.0",

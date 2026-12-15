@@ -2,10 +2,10 @@
   "KPlugin": {
     "Authors": [
       {
-        "Name": "jc372"
+        "Name": "thinhammer"
       }
     ],
-    "BugReportUrl": "https://github.com/jc372/widgets/issues",
+    "BugReportUrl": "https://github.com/thinhammer/fixtures/issues",
     "Category": "Online Services",
     "Description": "Tailscale status, connect and disconnect, accounts, exit nodes, your machines with copy actions, and Taildrop, through the tailscale CLI",
     "Icon": "network-vpn",
@@ -13,7 +13,7 @@
     "License": "MIT",
     "Name": "Tailscale",
     "Version": "1.2.0",
-    "Website": "https://github.com/jc372/widgets"
+    "Website": "https://github.com/thinhammer/fixtures"
   },
   "KPackageStructure": "Plasma/Applet",
   "X-Plasma-API-Minimum-Version": "6.0",

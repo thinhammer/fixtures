@@ -1,12 +1,12 @@
-# Installing native Widgets packages
+# Installing native Fixtures packages
 
 The native package version follows the release date. Each widget keeps its own version in Plasma.
 
-The native collection is named **jc372-widgets** in native package managers. It is architecture-independent and replaces the retired **jc372-shrew** widget package. Shrew is now [its own app](https://github.com/jc372/shrew).
+The native collection is named **fixtures** in native package managers. It is architecture-independent and replaces the retired **jc372-shrew** widget package. Shrew is now [its own app](https://github.com/thinhammer/shrew).
 
 ## Installing a downloaded package
 
-These commands take a local package from a [Widgets release](https://github.com/jc372/widgets/releases) that includes native downloads. Substitute the exact filename you downloaded.
+These commands take a local package from a [Fixtures release](https://github.com/thinhammer/fixtures/releases) that includes native downloads. Substitute the exact filename you downloaded.
 
 | System | Format | Local install |
 | --- | --- | --- |

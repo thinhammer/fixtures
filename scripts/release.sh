@@ -34,7 +34,7 @@ mapfile -t gnome_files <<<"$gnome_artifacts"
 files+=("${gnome_files[@]}")
 if [[ -n $native_dir ]]; then
   shopt -s nullglob
-  for name in jc372-widgets; do
+  for name in fixtures; do
     arch=()
     for extension in zst xz gz; do
       candidate="$native_dir/$name-$tag-1-any.pkg.tar.$extension"
@@ -64,7 +64,7 @@ notes=$(mktemp); trap 'rm -f "$notes"' EXIT
   echo "from the extracted \`widgets-installer\` directory. The checklist lets you choose which widgets to put in the KDE Plasma system tray."
   echo
   if [[ -n $native_dir ]]; then
-    echo "Native packages are available for the full collection (jc372-widgets)."
+    echo "Native packages are available for the full collection (fixtures)."
     echo "See the repository's native packaging guide for install commands."
     echo
   fi
@@ -92,4 +92,4 @@ notes=$(mktemp); trap 'rm -f "$notes"' EXIT
   done
 } >"$notes"
 
-gh release create "$tag" "${files[@]}" --title "Widgets $tag" --notes-file "$notes" $pre --target "$(git rev-parse HEAD)"
+gh release create "$tag" "${files[@]}" --title "Fixtures $tag" --notes-file "$notes" $pre --target "$(git rev-parse HEAD)"

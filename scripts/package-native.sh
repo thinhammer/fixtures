@@ -13,9 +13,9 @@ output=$(realpath -m "${3:-dist}")
 mkdir -p "$output"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-package=jc372-widgets
+package=fixtures
 other_package=jc372-shrew    # the retired Shrew widget package
-prefix=widgets
+prefix=fixtures
 description='Desktop widgets for KDE Plasma 6'
 arch_depends="'plasma5support' 'jq' 'python' 'libnotify' 'upower'"
 arch_optional="'tailscale: Tailscale controls'"
@@ -72,10 +72,13 @@ Version: $version-1
 Section: kde
 Priority: optional
 Architecture: all
-Maintainer: jc372 <jc372@users.noreply.github.com>
+Maintainer: thinhammer <jc372@users.noreply.github.com>
 Depends: plasma-workspace, qml6-module-org-kde-plasma-plasma5support, $deb_depends
 Conflicts: $other_package
-Homepage: https://github.com/jc372/widgets
+Replaces: jc372-widgets, $other_package
+Breaks: jc372-widgets
+Provides: jc372-widgets
+Homepage: https://github.com/thinhammer/fixtures
 Description: $description
  Includes KDE Plasma widget files for system-wide installation.
 CONTROL
@@ -88,7 +91,7 @@ CONTROL
             --define "widgets_version $version" --define "source_prefix $prefix" \
             --define "package_name $package" --define "other_package $other_package" \
             --define "package_description $description" \
-            packaging/jc372-widgets.spec
+            packaging/fixtures.spec
         cp "$work"/rpm/RPMS/noarch/*.rpm "$output/"
         ;;
 esac

@@ -294,7 +294,7 @@ NoDisplay=true
 DESKTOP
   if command -v kwriteconfig6 >/dev/null && command -v kreadconfig6 >/dev/null; then
     kw() { kwriteconfig6 --file kwinrulesrc --group "$id" --key "$1" "$2"; }
-    kw Description "$(jq -r .KPlugin.Name "$dir/metadata.json") window icon (jc372 widgets)"
+    kw Description "$(jq -r .KPlugin.Name "$dir/metadata.json") window icon (Fixtures)"
     kw wmclass org.kde.plasmashell; kw wmclassmatch 1; kw wmclasscomplete false
     kw title "$title"; kw titlematch 1
     kw desktopfile "$id"; kw desktopfilerule 2

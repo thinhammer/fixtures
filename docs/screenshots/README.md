@@ -1,4 +1,4 @@
-# Widgets screenshots
+# Fixtures screenshots
 
 These screenshots show the widget interfaces rendered offscreen with sample data. The Tailscale addresses are reserved for documentation, and the Agents usage figures are fictional.
 
