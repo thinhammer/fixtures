@@ -237,6 +237,12 @@ those files are in `plasmoids/agents/contents/vendor/omarchy/`, unmodified, with
 `NOTICE` that names the upstream commit. `scripts/vendor-omarchy.sh [commit]` updates them. The Power widget follows
 the design of Omarchy's power panel and uses its battery glyphs (Nerd Font code points). Thank you, Omarchy.
 
+## Trademarks
+
+Fixtures is an independent project. It is not affiliated with, sponsored or endorsed by Omarchy, Basecamp or KDE.
+Where these widgets follow Omarchy's design or use its scripts, they say so; they are not Omarchy's own. Names belong
+to their owners.
+
 ## License
 
 MIT, see `LICENSE`. The bundled Omarchy files keep their own MIT license and notice.
