@@ -16,6 +16,12 @@ specific to this project and wins where it is more specific.
     scripts/package-native.sh {source|arch|deb|rpm} TAG [out]
     scripts/release.sh [--final] [--native-dir DIR] [tag]    # GitHub release with individual packages and the installer bundle
 
+Releases: push a date tag (`git tag 2026.12.20 && git push origin 2026.12.20`). `.github/workflows/release.yml`
+builds the widgets, GNOME extensions, installer bundle, source and the Arch, Debian and RPM packages, each on its own
+distribution, checks what they hold, and drafts the release with SHA256SUMS; jc publishes it. Jigs installs Fixtures
+from the latest release's Arch package (`.pkg.tar.zst`) checked against SHA256SUMS, so a release needs both.
+`scripts/release.sh` is the manual way and doesn't write SHA256SUMS.
+
 `check.sh` needs a running Plasma session. Screenshots don't work from an agent under KWin (no wlr screencopy, and
 the KWin screenshot D-Bus interface is restricted), so visual checks are the user's. Say so in your report.
 
