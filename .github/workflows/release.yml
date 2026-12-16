@@ -45,9 +45,11 @@ jobs:
         run: |
           scripts/package.sh
           scripts/package-gnome.sh
-          scripts/package-native.sh source "$VERSION" dist
+          # makepkg (the Arch package, and the AUR archive's .SRCINFO) refuses to run as root.
           useradd -m builder
           chown -R builder "$GITHUB_WORKSPACE"
+          su builder -c "git config --global --add safe.directory '$GITHUB_WORKSPACE'"
+          su builder -c "cd '$GITHUB_WORKSPACE' && scripts/package-native.sh source '$VERSION' dist"
           su builder -c "cd '$GITHUB_WORKSPACE' && PKGEXT=.pkg.tar.zst scripts/package-native.sh arch '$VERSION' dist"
           package=dist/fixtures-$VERSION-1-any.pkg.tar.zst
           bsdtar -tvf "$package" | grep -E ' root +root .*usr/share/plasma/plasmoids/com\.github\.jc372\.power/metadata\.json$'
