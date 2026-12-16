@@ -48,6 +48,17 @@ Item {
         if (batState !== "charging" || fraction >= 0.99) return false
         return parseFloat(b.rate || "0") <= 0.2
     }
+    // The charge limit: what the kernel enforces now (100 is none), and UPower's switch for it (state.sh).
+    readonly property var limit: s.limit || {}
+    readonly property bool limitOn: limit.kernelEnd !== undefined && limit.kernelEnd !== null
+        ? limit.kernelEnd < 100 : !!limit.enabled
+    readonly property string limitText: limit.kernelEnd !== undefined && limit.kernelEnd !== null
+        ? (limit.kernelEnd < 100 ? i18n("%1%", limit.kernelEnd) : i18n("none"))
+        : (b.threshold || i18n("none"))
+    function setLimit(on) {
+        run("busctl --system call org.freedesktop.UPower " + sq(s.device) + " org.freedesktop.UPower.Device"
+            + " EnableChargeThreshold b " + (on ? "true" : "false"))
+    }
     readonly property string mode: !present ? ""
         : thresholdActive ? i18n("Plugged in · charge limit reached")
         : s.onBattery ? i18n("On battery")
@@ -351,11 +362,26 @@ Item {
                 PlasmaComponents3.Label { text: i18n("Cycles"); opacity: 0.7 }
                 PlasmaComponents3.Label { text: root.b.cycles || "—"; Layout.fillWidth: true }
                 PlasmaComponents3.Label { text: i18n("Charge limit"); opacity: 0.7 }
-                PlasmaComponents3.Label { text: root.b.threshold || i18n("none") }
+                PlasmaComponents3.Label { text: root.limitText }
                 PlasmaComponents3.Label { text: i18n("CPU"); opacity: 0.7 }
                 PlasmaComponents3.Label { text: (root.s.system || {}).cpu || "—" }
                 PlasmaComponents3.Label { text: i18n("Memory"); opacity: 0.7 }
                 PlasmaComponents3.Label { text: (root.s.system || {}).memory || "—"; Layout.columnSpan: 3 }
+            }
+
+            // Charging stops at UPower's limit (its range comes from the laptop's hardware database, 75-80% by
+            // default), which keeps the battery healthier on a laptop that's mostly plugged in. UPower remembers it.
+            RowLayout {
+                visible: root.present && !!root.limit.supported && !!root.s.device
+                Layout.fillWidth: true
+                PlasmaComponents3.Label {
+                    text: root.limit.end ? i18n("Limit charging to %1%", root.limit.end) : i18n("Limit charging")
+                    Layout.fillWidth: true
+                }
+                PlasmaComponents3.Switch {
+                    checked: root.limitOn
+                    onToggled: root.setLimit(checked)
+                }
             }
 
         }

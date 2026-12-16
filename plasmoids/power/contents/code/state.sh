@@ -5,6 +5,9 @@
 #   saved     the profile Omarchy remembers for ac and for battery
 #   system    omarchy-system-stats (cpu, memory)
 #   onBattery UPower's OnBattery
+#   limit     the charge limit: UPower's (supported, enabled, start, end; turned on and off with EnableChargeThreshold,
+#             which an active session may do without a password) and the end the kernel enforces now (kernelEnd: 100
+#             is none), which can also come from elsewhere (Omarchy's battery-charge-limit service writes it directly)
 #   rate, charge  UPower history for the last <hours> (default 1): [[unix, value, state], ...] oldest first
 hours=${1:-1}
 kv() { jq -Rn '[inputs | select(index("\t")) | split("\t") | {(.[0]): (.[1:] | join("\t"))}] | add // {}'; }
@@ -65,6 +68,17 @@ else
     END { printf "cpu\t%d%%\nmemory\t%.1fGB / %.0fGB\n", busy, (total - avail) / 1048576, total / 1048576 }' /proc/meminfo | kv)
 fi
 
+limit='{}'
+if [[ -n $device ]]; then
+  prop() { busctl --system get-property org.freedesktop.UPower "$device" org.freedesktop.UPower.Device "$1" 2>/dev/null | awk '{print $2}'; }
+  native=$(upower -i "$device" 2>/dev/null | awk -F': *' '$1 ~ /native-path/ {print $2; exit}')
+  kernel_end=$(cat "/sys/class/power_supply/$native/charge_control_end_threshold" 2>/dev/null)
+  limit=$(jq -cn --arg supported "$(prop ChargeThresholdSupported)" --arg enabled "$(prop ChargeThresholdEnabled)" \
+    --arg start "$(prop ChargeStartThreshold)" --arg end "$(prop ChargeEndThreshold)" --arg kernel "$kernel_end" \
+    '{supported: ($supported == "true"), enabled: ($enabled == "true"),
+      start: ($start | tonumber? // null), end: ($end | tonumber? // null), kernelEnd: ($kernel | tonumber? // null)}')
+fi
+
 history() {
   [[ -n $device ]] || { echo '[]'; return; }
   busctl --system --json=short call org.freedesktop.UPower "$device" org.freedesktop.UPower.Device \
@@ -75,5 +89,6 @@ history() {
 jq -cn --argjson battery "$battery" --argjson profiles "${profiles:-[]}" --argjson system "$system" \
   --argjson onBattery "$on_battery" --arg ac "$saved_ac" --arg bat "$saved_battery" \
   --argjson rate "$(history rate)" --argjson charge "$(history charge)" --arg device "$device" \
+  --argjson limit "$limit" \
   '{battery: $battery, profiles: $profiles, saved: {ac: $ac, battery: $bat}, system: $system,
-    onBattery: $onBattery, device: $device, rate: $rate, charge: $charge}'
+    onBattery: $onBattery, device: $device, limit: $limit, rate: $rate, charge: $charge}'
