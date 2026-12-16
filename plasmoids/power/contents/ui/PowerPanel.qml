@@ -42,6 +42,10 @@ Item {
     // Charging held back by a charge limit (Omarchy's "Threshold").
     readonly property bool thresholdActive: {
         if (!present || s.onBattery) return false
+        // The kernel's own word first: it changes within seconds of a limit being set or lifted, UPower's later.
+        var ks = (s.limit || {}).kernelStatus || ""
+        if (ks === "Not charging" && limitOn) return true
+        if (ks === "Charging" || ks === "Discharging" || ks === "Full") return false
         if (batState === "discharging") return false
         if (batState === "pending-charge") return true
         if (batState === "fully-charged" && fraction < 0.99) return true
@@ -58,6 +62,14 @@ Item {
     function setLimit(on) {
         run("busctl --system call org.freedesktop.UPower " + sq(s.device) + " org.freedesktop.UPower.Device"
             + " EnableChargeThreshold b " + (on ? "true" : "false"))
+        limitFollowUp.left = 2; limitFollowUp.interval = 3000; limitFollowUp.restart()
+    }
+    // After the switch: the battery's controller takes a few seconds to start or stop charging, so read again at 3 s and
+    // 10 s (the regular readings are every 20 s while the popup is closed).
+    Timer {
+        id: limitFollowUp
+        property int left: 0
+        onTriggered: { root.reload(); if (--left > 0) { interval = 7000; restart() } }
     }
     readonly property string mode: !present ? ""
         : thresholdActive ? i18n("Plugged in · charge limit reached")

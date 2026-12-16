@@ -7,7 +7,8 @@
 #   onBattery UPower's OnBattery
 #   limit     the charge limit: UPower's (supported, enabled, start, end; turned on and off with EnableChargeThreshold,
 #             which an active session may do without a password) and the end the kernel enforces now (kernelEnd: 100
-#             is none), which can also come from elsewhere (Omarchy's battery-charge-limit service writes it directly)
+#             is none), which can also come from elsewhere (Omarchy's battery-charge-limit service writes it directly);
+#             kernelStatus: the battery's own "Charging"/"Not charging", seconds ahead of UPower's state
 #   rate, charge  UPower history for the last <hours> (default 1): [[unix, value, state], ...] oldest first
 hours=${1:-1}
 kv() { jq -Rn '[inputs | select(index("\t")) | split("\t") | {(.[0]): (.[1:] | join("\t"))}] | add // {}'; }
@@ -73,10 +74,12 @@ if [[ -n $device ]]; then
   prop() { busctl --system get-property org.freedesktop.UPower "$device" org.freedesktop.UPower.Device "$1" 2>/dev/null | awk '{print $2}'; }
   native=$(upower -i "$device" 2>/dev/null | awk -F': *' '$1 ~ /native-path/ {print $2; exit}')
   kernel_end=$(cat "/sys/class/power_supply/$native/charge_control_end_threshold" 2>/dev/null)
+  kernel_status=$(cat "/sys/class/power_supply/$native/status" 2>/dev/null)
   limit=$(jq -cn --arg supported "$(prop ChargeThresholdSupported)" --arg enabled "$(prop ChargeThresholdEnabled)" \
-    --arg start "$(prop ChargeStartThreshold)" --arg end "$(prop ChargeEndThreshold)" --arg kernel "$kernel_end" \
+    --arg start "$(prop ChargeStartThreshold)" --arg end "$(prop ChargeEndThreshold)" --arg kernel "$kernel_end" --arg status "$kernel_status" \
     '{supported: ($supported == "true"), enabled: ($enabled == "true"),
-      start: ($start | tonumber? // null), end: ($end | tonumber? // null), kernelEnd: ($kernel | tonumber? // null)}')
+      start: ($start | tonumber? // null), end: ($end | tonumber? // null), kernelEnd: ($kernel | tonumber? // null),
+      kernelStatus: $status}')
 fi
 
 history() {
