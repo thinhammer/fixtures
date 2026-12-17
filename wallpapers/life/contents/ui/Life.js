@@ -1,86 +1,100 @@
 .pragma library
 
-// Conway's Game of Life, modernised: a wrapped grid seeded from noise, recoloured
-// by neighbourhood density (births glow cyan, survivors warm, dying fade), with a
-// fresh seed when the world goes sparse so it never goes dead. Vector drawing,
-// no bitmaps.
+// Conway's Game of Life, modernised: a wrapped grid recoloured by neighbourhood
+// density (births glow cyan, survivors warm), kept lively with small random
+// mutations so it never settles into still lifes and blinkers, and reseeded when
+// it goes sparse. Vector drawing, no bitmaps. State is keyed per canvas size so
+// two differently sized screens never reset each other's board every frame.
 
 var cell = 12
-var gw = 0
-var gh = 0
-var cur = null
-var nxt = null
-var lastW = 0
-var lastH = 0
-var lastStep = 0
+var states = {}
+
+function makeState(width, height) {
+    var gw = Math.max(4, Math.floor(width / cell))
+    var gh = Math.max(4, Math.floor(height / cell))
+    var st = {
+        width: width, height: height, gw: gw, gh: gh,
+        cur: new Uint8Array(gw * gh),
+        nxt: new Uint8Array(gw * gh),
+        lastStep: 0
+    }
+    seed(st)
+    return st
+}
 
 function ensure(width, height) {
-    if (width === lastW && height === lastH && cur)
-        return
-    lastW = width
-    lastH = height
-    gw = Math.max(4, Math.floor(width / cell))
-    gh = Math.max(4, Math.floor(height / cell))
-    cur = new Uint8Array(gw * gh)
-    nxt = new Uint8Array(gw * gh)
-    seed()
-    lastStep = 0
+    var key = width + "x" + height
+    var st = states[key]
+    if (!st) {
+        st = makeState(width, height)
+        states[key] = st
+    }
+    return st
 }
 
-function seed() {
-    for (var i = 0; i < cur.length; i++)
-        cur[i] = Math.random() < 0.18 ? 1 : 0
+function seed(st) {
+    for (var i = 0; i < st.cur.length; i++)
+        st.cur[i] = Math.random() < 0.18 ? 1 : 0
 }
 
-function neighbours(x, y) {
+function neighbours(st, x, y) {
     var n = 0
     for (var dy = -1; dy <= 1; dy++) {
         for (var dx = -1; dx <= 1; dx++) {
             if (dx === 0 && dy === 0)
                 continue
-            var xx = (x + dx + gw) % gw
-            var yy = (y + dy + gh) % gh
-            n += cur[yy * gw + xx]
+            var xx = (x + dx + st.gw) % st.gw
+            var yy = (y + dy + st.gh) % st.gh
+            n += st.cur[yy * st.gw + xx]
         }
     }
     return n
 }
 
-function step() {
+function step(st) {
     var live = 0
-    for (var y = 0; y < gh; y++) {
-        var row = y * gw
-        for (var x = 0; x < gw; x++) {
-            var n = neighbours(x, y)
-            var alive = cur[row + x]
+    for (var y = 0; y < st.gh; y++) {
+        var row = y * st.gw
+        for (var x = 0; x < st.gw; x++) {
+            var n = neighbours(st, x, y)
+            var alive = st.cur[row + x]
             var next = (alive === 1 && (n === 2 || n === 3)) || (alive === 0 && n === 3) ? 1 : 0
-            nxt[row + x] = next
+            st.nxt[row + x] = next
             live += next
         }
     }
-    var tmp = cur
-    cur = nxt
-    nxt = tmp
-    var density = live / (gw * gh)
-    if (density < 0.015)
-        seed()
+    var tmp = st.cur
+    st.cur = st.nxt
+    st.nxt = tmp
+
+    // Keep the world alive: sprinkle a few random births so isolated blinkers and
+    // still lifes cannot freeze the whole board.
+    var births = Math.floor(st.cur.length * 0.02)
+    for (var k = 0; k < births; k++)
+        st.cur[(Math.random() * st.cur.length) | 0] = 1
+
+    var density = 0
+    for (var i = 0; i < st.cur.length; i++)
+        density += st.cur[i]
+    if (density / st.cur.length < 0.035)
+        seed(st)
 }
 
 function draw(ctx, width, height, t) {
-    ensure(width, height)
-    if (t - lastStep >= 0.12) {
-        step()
-        lastStep = t
+    var st = ensure(width, height)
+    if (t - st.lastStep >= 0.12) {
+        step(st)
+        st.lastStep = t
     }
     ctx.fillStyle = "#03070d"
     ctx.fillRect(0, 0, width, height)
-    for (var y = 0; y < gh; y++) {
-        var row = y * gw
+    for (var y = 0; y < st.gh; y++) {
+        var row = y * st.gw
         var py = y * cell
-        for (var x = 0; x < gw; x++) {
-            if (cur[row + x] !== 1)
+        for (var x = 0; x < st.gw; x++) {
+            if (st.cur[row + x] !== 1)
                 continue
-            var n = neighbours(x, y)
+            var n = neighbours(st, x, y)
             var px = x * cell
             ctx.fillStyle = n >= 3 ? "#7fe7ff" : "#a8f0c8"
             ctx.fillRect(px + 1, py + 1, cell - 2, cell - 2)

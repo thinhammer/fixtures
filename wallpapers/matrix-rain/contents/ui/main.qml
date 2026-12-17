@@ -22,6 +22,11 @@ WallpaperItem {
         scale: 1 / renderScale
         property real elapsed: 0
         property double lastFrame: 0
+        // Match Pixel Voyage's animation budget: stop and go dark after 5 minutes
+        // rather than burning bright cells onto a static frame (OLED burn-in) or
+        // draining the battery.
+        readonly property real limit: 300
+        visible: elapsed < limit
 
         // Keep the canvas texture small on large or ultrawide panels; the whole
         // item is scaled back up, invisible at lock-screen viewing distance.
@@ -29,9 +34,9 @@ WallpaperItem {
                                                      900 / Math.max(1, parent.height))
 
         Timer {
-            interval: 33
+            interval: 50
             repeat: true
-            running: field.visible
+            running: field.visible && field.elapsed < field.limit
             onRunningChanged: field.lastFrame = 0
             onTriggered: {
                 const now = Date.now()

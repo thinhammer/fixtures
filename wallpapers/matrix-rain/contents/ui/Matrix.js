@@ -6,11 +6,9 @@
 
 var cell = 18
 var glyphs = "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEFXZ<>+-=*$"
-var lastW = 0
-var lastH = 0
-var cols = 0
-var rows = 0
-var colState = []
+// Column state is keyed per canvas size so two differently sized screens keep
+// their own rain instead of rebuilding each other's columns every frame.
+var states = {}
 
 function rand(seed, salt) {
     var n = Math.sin(seed * 127.1 + salt * 311.7) * 43758.5453
@@ -21,14 +19,10 @@ function glyphAt(col, row) {
     return glyphs.charAt(Math.floor(rand(col, row + 1) * glyphs.length))
 }
 
-function ensure(width, height) {
-    if (width === lastW && height === lastH && cols > 0)
-        return
-    lastW = width
-    lastH = height
-    cols = Math.max(1, Math.ceil(width / cell))
-    rows = Math.max(1, Math.ceil(height / cell))
-    colState = []
+function makeState(width, height) {
+    var cols = Math.max(1, Math.ceil(width / cell))
+    var rows = Math.max(1, Math.ceil(height / cell))
+    var colState = []
     for (var i = 0; i < cols; i++) {
         colState.push({
             head: rand(i, 1) * 40,
@@ -38,10 +32,24 @@ function ensure(width, height) {
             warm: rand(i, 6) < 0.04
         })
     }
+    return { gw: cols, gh: rows, colState: colState }
+}
+
+function ensure(width, height) {
+    var key = width + "x" + height
+    var st = states[key]
+    if (!st) {
+        st = makeState(width, height)
+        states[key] = st
+    }
+    return st
 }
 
 function draw(ctx, width, height, t) {
-    ensure(width, height)
+    var st = ensure(width, height)
+    var cols = st.gw
+    var rows = st.gh
+    var colState = st.colState
     ctx.fillStyle = "#020604"
     ctx.fillRect(0, 0, width, height)
     ctx.font = Math.floor(cell * 0.82) + "px monospace"

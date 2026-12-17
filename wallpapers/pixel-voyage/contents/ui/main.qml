@@ -111,12 +111,8 @@ WallpaperItem {
                 root.refreshWord()
                 wordCycle = cycle
             }
-            // The very first frame (what the preview thumbnail captures) shows the
-            // constellation + Earth phase rather than the empty opening black frame.
             // Leave the starship at its destination when the animation budget ends.
-            const phase = elapsed < 0.5
-                ? 24
-                : elapsed >= duration ? Scene.restPhase : elapsed % Scene.cycleLength
+            const phase = elapsed >= duration ? Scene.restPhase : elapsed % Scene.cycleLength
             Scene.draw(ctx, canvasSize.width, canvasSize.height, phase, cycle, {
                 earth: isImageLoaded(plates.earth) ? plates.earth : "",
                 hole: isImageLoaded(plates.hole) ? plates.hole : "",
