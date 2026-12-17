@@ -83,9 +83,12 @@ WallpaperItem {
         readonly property real duration: 300
 
         // Render fewer pixels on large monitors, then scale the whole painted item.
+        // Ceilings stay well below native so the canvas texture stays small on
+        // ultrawide panels; the whole item is scaled back up, so this is invisible
+        // at lock-screen viewing distance.
         readonly property real renderScale: root.isSpace
-            ? Math.min(1, 1920 / Math.max(1, parent.width), 1200 / Math.max(1, parent.height))
-            : Math.min(1, 1600 / Math.max(1, parent.width), 1000 / Math.max(1, parent.height))
+            ? Math.min(1, 1536 / Math.max(1, parent.width), 1000 / Math.max(1, parent.height))
+            : Math.min(1, 1280 / Math.max(1, parent.width), 900 / Math.max(1, parent.height))
 
         function ensurePlates() {
             if (root.isSpace && !platesLoaded && available) {

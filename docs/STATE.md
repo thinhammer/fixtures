@@ -11,9 +11,15 @@ As of: 2026-11-27
   (default) or one of five modernised classic screensavers: Matrix rain, starfield warp, flame,
   Game of Life and plasma. The classic themes are drawn procedurally (no bitmaps), animate
   continuously, and load no plates; measured in `kscreenlocker_greet --testing` here they run
-  ~261–279 MB versus ~304 MB for Space, with no QML errors. Space keeps its 96-second loop
+  ~261–279 MB versus ~294 MB for Space, with no QML errors. Space keeps its 96-second loop
   (constellation barrage, Earth fracture, galaxy bursts, starship warp) and the Word setting
-  (empty shows the OS name and the time).
+  (empty shows the OS name and the time). Render ceilings were lowered (1536/1000 Space,
+  1280/900 classic) and the Nebula/Starship PNGs downscaled so the canvas texture stays small
+  on ultrawide panels; the Space footprint is ~294 MB versus ~242 MB for the default
+  `org.kde.image` greeter, so the wallpaper adds ~60 MB — the rest is the greeter's native-
+  resolution scene-graph target, shared by every lock-screen wallpaper and not reclaimable from
+  QML. DPMS blanking is not exposed to QML on this KDE build, so a screen-off pause can't be
+  wired here.
 
 - **agents 1.0.0** loads in plasmawindowed and in the panel with no QML errors (Plasma 6.8.0, Omarchy, aarch64).
   - Shows usage meters and reset countdowns from Omarchy's records, with today's tokens, prompts and sessions.
