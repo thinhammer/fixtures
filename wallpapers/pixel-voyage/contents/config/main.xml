@@ -2,9 +2,13 @@
 <kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
     <kcfgfile name=""/>
     <group name="General">
-        <entry name="Word" type="String">
-            <label>Word shown in the animation; empty shows the OS name and the time</label>
-            <default></default>
+        <entry name="Scene" type="Int">
+            <label>0 plays the whole story; 1 to 4 repeat one chapter</label>
+            <default>0</default>
+        </entry>
+        <entry name="Fleet" type="Int">
+            <label>0 angular ships, 1 rounded</label>
+            <default>1</default>
         </entry>
     </group>
 </kcfg>

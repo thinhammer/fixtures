@@ -1,17 +1,21 @@
 # State
 
-As of: 2026-11-27
+As of: 2026-12-17
 
 ## Working
 
 - **Agents 1.3.4** updates installed global mise agent CLIs tracking latest daily by default.
   General settings can disable updates. The widget installer and KDE CLI setup print the mise path.
+- **Screensavers tray widget 1.0.0** (2026-12-17, `plasmoids/screensavers/`): choose, preview, start now, start and
+  screen-off times. Ships in `fixtures-screensavers`.
+- **Split native packages** (2026-12-17): `fixtures` (everything, now including the wallpapers), `fixtures-agents`,
+  `fixtures-power`, `fixtures-screensavers` (Pixel Voyage, Flame, Starfield, Plasma, Matrix Rain, Life). Jigs (arch-apps) has an entry for each; they need a Fixtures release
+  that holds these packages.
+- **Omarchy Update widget removed** (2026-12-17, both Plasma and GNOME): no value over Omarchy's own updater. Older
+  entries below that mention it describe releases that had it.
 - **Pixel Voyage 2.2.0** is a standalone KDE Plasma 6 lock-screen wallpaper under
-  `wallpapers/pixel-voyage/`. The 96-second space loop (constellation barrage, Earth
-  fracture, galaxy bursts, starship warp) keeps the Word setting (empty shows the OS
-  name and the time). Render ceilings were lowered (1536/1000) and the Nebula/Starship
-  PNGs downscaled so the canvas texture stays small on ultrawide panels; footprint ~294 MB
-  versus ~242 MB for the default `org.kde.image` greeter.
+  `wallpapers/pixel-voyage/`: a 92-second story from the Big Bang to a black hole, with no text (the lock screen has its
+  own clock). Settings: Scene and Ships (rounded or angular).
 - **Five classic screensaver wallpapers** (`wallpapers/matrix-rain`, `starfield`, `flame`,
   `life`, `plasma`) each render their theme procedurally (no bitmaps), animate continuously,
   and appear as **separate selectable wallpapers** in Screen Locking → Appearance, so the
@@ -248,6 +252,10 @@ Quick Wheel 1.2.1 uses the shared pages from Agents 1.3.1 (merged with main's 1.
 
 ## Known problems
 
+- Wallpapers (2026-12-17): all six draw on the GPU. Pixel Voyage holds about 30 frames a second in a window but still
+  uses most of a core moving its shapes from JavaScript. It has a Scene setting because Plasma turns a locked screen off
+  before the 92-second loop ends. The jump is a five-ship fleet
+  (`scripts/ships/render.sh` rebuilds the renders). Not yet seen on a real lock screen. Rebuild shaders with `qsb`; run `scripts/verify.sh`.
 - Not yet clicked through: star, desktop app, make menu, use/rename/add account, sign in again, remove, and the add
   screen tiles. Only loading was verified.
 - Visual layout has not been seen by an agent (no screenshots under KWin).

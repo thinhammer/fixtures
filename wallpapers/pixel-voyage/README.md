@@ -1,8 +1,16 @@
 # Pixel Voyage
 
-A 96-second cinematic lock-screen animation for KDE Plasma 6. A word forms a constellation and fires a synchronized barrage across Earth. The etched planet fractures, and a black hole swallows the reformed letters. Meteor showers and galaxy bursts follow the nebula. The word then becomes a retro-futuristic starship, jumps to warp, and settles beside a ringed planet and distant galaxies.
+A 92-second story of a universe, for the KDE Plasma 6 lock screen, with no words in it:
 
-Set the word in the wallpaper's settings (**Word**, up to 24 letters, digits, spaces and `: - . / ' ! ?`). Leave it empty to show your OS name and the current time, refreshed at the start of each loop.
+1. A point of light bursts into the Big Bang.
+2. Galaxies form, and die in supernovae.
+3. A world is born molten. Seas fill, and its one great continent breaks apart. Smoke rises, then the sun slowly sets on its city lights, and satellites circle it.
+4. The lights leave it and become a fleet of five ships, which jump to warp one at a time and arrive at a new world.
+5. A black hole takes everything, down to a point of light, and it begins again.
+
+Settings: **Scene** repeats a single chapter and **Ships** picks the rounded or angular fleet.
+
+Plasma turns a locked screen off sooner than the story ends by default; raise the locked-screen timeout in **System Settings → Power Management** to see all of it.
 
 ## Classic screensaver themes
 
@@ -14,7 +22,7 @@ Five companion lock-screen wallpapers live beside Pixel Voyage in `wallpapers/`,
 - **Game of Life** — Conway's cells recoloured by neighbourhood density, auto-reseeded.
 - **Plasma** — the classic sine plasma field mapped through a smooth palette.
 
-They are drawn procedurally (no bitmaps) and animate continuously, so they are lighter than Pixel Voyage.
+They are GPU shaders and animate for five minutes.
 
 Install for your user from the repository root.
 
@@ -24,6 +32,6 @@ kpackagetool6 --type Plasma/Wallpaper --install ./wallpapers/pixel-voyage
 
 For an existing installation, use `--upgrade` in place of `--install`. In System Settings, search for **Screen Locking**, open **Appearance**, and select **Pixel Voyage** as the lock-screen wallpaper.
 
-The Earth, black hole, nebula, starship, and destination artwork were generated with OpenAI ImageGen. Qt Quick Canvas renders the camera motion, beams, debris, galaxy bursts, warp effect, and lettering. After five minutes of animation, the wallpaper holds the destination view.
+The black hole and nebula artwork were generated with OpenAI ImageGen. Both planets are invented, drawn by shaders. The ships are original models in `scripts/ships/ship.frag`; `scripts/ships/render.sh` renders them to `Fleet0.png` and `Fleet1.png` and writes `Fleet.js`. `Scene.js` choreographs the scenes and `Painter.qml` draws them as GPU items and shaders. The small shapes are files in `contents/ui/sprites/` (the lock screen blocks inline images); run `scripts/wallpaper-sprites.sh` after changing a colour. After editing a shader, rebuild it with `qsb --qt6 -o name.frag.qsb name.frag`. After five minutes of animation, the wallpaper holds the destination view.
 
 Created by ebott9066; the word layout and settings were added later.

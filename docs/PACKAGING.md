@@ -15,6 +15,8 @@ These commands take a local package from a [Fixtures release](https://github.com
 | Fedora KDE Plasma | `.rpm` | `sudo dnf install ./<package-file>.rpm` |
 | Bazzite KDE | `.plasmoid` or the per-user bundle | Install from Plasma or run the bundle installer. Fedora RPMs can be layered with `rpm-ostree` where compatible. [Bazzite package layering](https://docs.bazzite.gg/Installing_and_Managing_Software/rpm-ostree/) |
 
-Native packages put the widget files under `/usr/share/plasma/plasmoids`. Open **Add Widgets** or **Configure System Tray → Entries** to place a widget. New installations may need a fresh Plasma session for the picker to refresh. Native packages leave personal Plasma and KWin settings to the user. Use the per-user installer if you want automatic tray placement. An existing per-user widget copy may take precedence over a system-wide package.
+Besides `fixtures`, which holds everything, `fixtures-agents`, `fixtures-power` each hold one widget, and `fixtures-screensavers` holds the lock screens. Install those or `fixtures`, not both.
 
-The full collection includes Tailscale, which needs the `tailscale` command to do anything. It leaves out Omarchy Update: a package can't tell whether it lands on Omarchy (Debian and Fedora never do), so Omarchy users install that widget with the per-user installer, which offers it only where Omarchy is installed.
+Lock screens go under `/usr/share/plasma/wallpapers`; pick one in **System Settings → Screen Locking → Appearance**. Native packages put the widget files under `/usr/share/plasma/plasmoids`. Open **Add Widgets** or **Configure System Tray → Entries** to place a widget. New installations may need a fresh Plasma session for the picker to refresh. Native packages leave personal Plasma and KWin settings to the user. Use the per-user installer if you want automatic tray placement. An existing per-user widget copy may take precedence over a system-wide package.
+
+The full collection includes Tailscale, which needs the `tailscale` command to do anything.

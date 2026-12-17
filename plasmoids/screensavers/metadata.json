@@ -1,0 +1,23 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "thinhammer"
+      }
+    ],
+    "BugReportUrl": "https://github.com/thinhammer/fixtures/issues",
+    "Category": "System Information",
+    "Description": "A tray icon for the screensavers: choose one, preview it, start it now, and set when it starts and when the screen turns off",
+    "Icon": "preferences-desktop-screensaver",
+    "Id": "com.github.jc372.screensavers",
+    "License": "MIT",
+    "Name": "Screensavers",
+    "Version": "1.0.0",
+    "Website": "https://github.com/thinhammer/fixtures"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-JC372-DefaultOff": "true",
+  "X-Plasma-NotificationArea": "true",
+  "X-Plasma-NotificationAreaCategory": "SystemServices"
+}

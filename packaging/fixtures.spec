@@ -1,4 +1,4 @@
-Name:           fixtures
+Name:           %{package_name}
 Version:        %{widgets_version}
 Release:        1%{?dist}
 Summary:        %{package_description}
@@ -7,16 +7,15 @@ URL:            https://github.com/thinhammer/fixtures
 Source0:        %{url}/releases/download/%{version}/%{source_prefix}-%{version}.tar.gz
 BuildArch:      noarch
 BuildRequires:  jq
-Requires:       plasma-workspace >= 6
-Requires:       plasma5support
-Requires:       python3
-Requires:       jq
-Requires:       libnotify
-Requires:       upower
+Requires:       %{package_requires}
+%if %{package_compat}
 Provides:       jc372-widgets = %{version}-%{release}
 Obsoletes:      jc372-widgets < %{version}-%{release}
 Conflicts:      %{other_package}
 Obsoletes:      %{other_package}
+%else
+Conflicts:      fixtures
+%endif
 
 %description
 %{package_description}.
@@ -25,8 +24,8 @@ Obsoletes:      %{other_package}
 %autosetup -n %{source_prefix}-%{version}
 
 %install
-bash packaging/install-files.sh "%{buildroot}"
+bash packaging/install-files.sh "%{buildroot}" %{?package_items}
 
 %files
 %license LICENSE
-/usr/share/plasma/plasmoids/com.github.jc372.*
+/usr/share/plasma/*/com.github.jc372.*

@@ -6,7 +6,7 @@ Run `scripts/install.sh` (it enables the widgets in the system tray and reloads 
 ## Tray
 
 - [ ] The widgets appear in the system tray (some may be in the ▲ hidden area).
-- [ ] Configure System Tray → Entries lists Agents, Power, Tailscale (and Omarchy Update on Omarchy). Set one to
+- [ ] Configure System Tray → Entries lists Agents, Power, Tailscale. Set one to
       Disabled, re-run `scripts/install.sh`: it says "left disabled" and the entry stays off.
 - [ ] Each widget's Configure… page opens and its settings stick.
 - [ ] `scripts/install.sh` shows the checklist; untick one, press enter: only the ticked ones install. Omarchy
@@ -56,10 +56,3 @@ installed.
 - [ ] Exit node: pick one, check `tailscale status` shows it, then pick None.
 - [ ] If you haven't set the operator role: the first change shows "Changing Tailscale needs permission"; Allow asks
       for your password, and changes work afterwards.
-
-## Omarchy Update (Omarchy machines only)
-
-- [ ] Without Omarchy, `scripts/install.sh` prints "skipped com.github.jc372.update".
-- [ ] With Omarchy and no updates, the widget takes no space (it shows in the panel's Edit Mode).
-- [ ] When an update is waiting, the icon appears; its popup lists the update and "Update Omarchy" runs it in a
-      terminal. After the terminal closes, the icon goes away.

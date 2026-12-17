@@ -11,7 +11,6 @@
 | Agents | Yes | Preview | GNOME preview lacks account management, local models and preferences |
 | Power | Yes | Preview | GNOME preview lacks automatic profile switching |
 | Tailscale | Yes | Preview | GNOME preview lacks Taildrop |
-| Omarchy Update | Omarchy only | Preview | shows only when updates are available |
 | Quick Wheel | Yes | No | off by default |
 | Codex Bar | Yes | No | separate GTK utility for KDE Wayland |
 | Pixel Voyage | Yes | No | lock-screen wallpaper with your word, or your OS name and the time |
@@ -31,7 +30,7 @@ Confirmed on the ASUS Zenbook A16 with Snapdragon X2 Elite, on CachyOS (KWin Way
 
 For a per-user Plasma install on Bazzite, see the [installer bundle](#installer-bundle).
 
-On an Omarchy installation, compatible widgets share Omarchy's data and settings. On other KDE Plasma installations, Agents uses bundled collectors and KDE desktop helpers. Omarchy Update requires Omarchy and is only offered there. Fixtures is an independent project inspired in part by Omarchy.
+On an Omarchy installation, compatible widgets share Omarchy's data and settings. On other KDE Plasma installations, Agents uses bundled collectors and KDE desktop helpers.
 
 ## GNOME Shell compatibility
 
@@ -121,11 +120,9 @@ See your connection, device details, and live tunnel traffic from the Plasma tra
 - **Machines:** see who's online, whether the connection is direct or relayed, and each machine's traffic. Click a machine to copy its IP, or open its menu to copy its name or DNS name or send files with Taildrop when available.
 - **Controls:** switch accounts or exit nodes, log in, and open the Tailscale admin console from the popup. Connection and settings controls require root or Tailscale's operator role. Without that permission, the popup shows a [read-only view](docs/screenshots/README.md#tailscale-read-only).
 
-### Omarchy Update (Omarchy only)
+### Screensavers
 
-Omarchy's update indicator: it checks with `omarchy-update-available` every 6 hours, shows an icon only while
-updates are waiting, and its popup lists them and runs `omarchy-update` in Omarchy's terminal. On other distros it
-isn't installed, because they have their own updater (Discover on KDE).
+A tray icon for the lock screens in `wallpapers/`: choose one, preview it without locking, start it now, and set when it starts and when the screen turns off. Install with `./scripts/install.sh screensavers pixel-voyage`, naming the screensavers you want.
 
 ### Quick Wheel
 
@@ -172,7 +169,6 @@ Choose the ZIPs for the widgets you want from the Assets section of a
 | Agents | `agents@jc372.github.io.shell-extension.zip` |
 | Power | `power@jc372.github.io.shell-extension.zip` |
 | Tailscale | `tailscale@jc372.github.io.shell-extension.zip` |
-| Omarchy Update | `update@jc372.github.io.shell-extension.zip` |
 
 From a source checkout, `./scripts/package-gnome.sh` builds these same ZIPs in `dist/`.
 

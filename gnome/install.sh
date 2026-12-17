@@ -3,11 +3,11 @@ set -euo pipefail
 
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 target="${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions"
-(($#)) || set -- agents power tailscale update
+(($#)) || set -- agents power tailscale
 for widget in "$@"; do
     case "$widget" in
         agents) "$here/install-agents.sh"; continue ;;
-        power|tailscale|update) ;;
+        power|tailscale) ;;
         *) printf 'Unknown GNOME widget: %s\n' "$widget" >&2; exit 2 ;;
     esac
     uuid="$widget@jc372.github.io"

@@ -24,8 +24,7 @@ The installer copies the existing backends into the user extension directories.
 They use Bash, jq, Python 3, and coreutils. Agents supports `xdg-terminal-exec`,
 GNOME Console, and the terminals in the existing fallback. Power uses UPower and
 the power-profiles D-Bus interface. Tailscale shows its indicator when the CLI is
-installed. Omarchy Update shows an indicator only when its backend reports
-updates.
+installed.
 
 Still open are Agents account management, local models, and preferences, Power
 automatic profile switching and display preferences, and Tailscale Taildrop

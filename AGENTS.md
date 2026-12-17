@@ -101,7 +101,6 @@ the KWin screenshot D-Bus interface is restricted), so visual checks are the use
 - `plasmoids/agents/contents/vendor/kde-bin/` — our stand-ins for Omarchy desktop helpers
 - `plasmoids/power/contents/code/profile.sh`, `paths.sh`, `ppd.sh` — set and remember per-source profiles
 - `plasmoids/tailscale/contents/code/state.sh`, `action.sh` — tailscale status and actions as JSON
-- `plasmoids/update/contents/code/check.sh` — Omarchy's update check as JSON
 - `docs/TESTING.md` — the manual test checklist
 - `scripts/` — install (with the checklist), check, package, release, vendor, doctor
 - `dist/` — built packages (gitignored)

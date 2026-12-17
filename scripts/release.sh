@@ -34,7 +34,7 @@ mapfile -t gnome_files <<<"$gnome_artifacts"
 files+=("${gnome_files[@]}")
 if [[ -n $native_dir ]]; then
   shopt -s nullglob
-  for name in fixtures; do
+  for name in fixtures fixtures-agents fixtures-power fixtures-screensavers; do
     arch=()
     for extension in zst xz gz; do
       candidate="$native_dir/$name-$tag-1-any.pkg.tar.$extension"
@@ -47,10 +47,10 @@ if [[ -n $native_dir ]]; then
       exit 1
     fi
     files+=("${arch[@]}" "$deb" "${rpm[@]}")
-    source_files=$(scripts/package-native.sh source "$tag" dist)
-    mapfile -t source_assets <<<"$source_files"
-    files+=("${source_assets[@]}")
   done
+  source_files=$(scripts/package-native.sh source "$tag" dist)
+  mapfile -t source_assets <<<"$source_files"
+  files+=("${source_assets[@]}")
 fi
 notes=$(mktemp); trap 'rm -f "$notes"' EXIT
 {

@@ -3,10 +3,13 @@ import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 
 Kirigami.FormLayout {
-    id: appearanceRoot
-    twinFormLayouts: parentLayout
-    property var parentLayout
-    property alias formLayout: appearanceRoot
+    id: root
+    // Set by the settings pages that load this file.
+    property var configDialog
+    property var wallpaperConfiguration
+    property var parentLayout: null
+    property alias formLayout: root
+    twinFormLayouts: parentLayout ? [parentLayout] : []
 
     // This theme has no options; it is selected from the wallpaper list.
     QQC2.Label {
