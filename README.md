@@ -231,6 +231,9 @@ stays.
 
 ## Credits
 
+Codex Bar, Quick Wheel, the split-out Agents and Power panels, and the lock-screen wallpaper that became Pixel Voyage
+were first written by [ebott9066](https://github.com/ebott9066), who also tests these widgets on Bazzite.
+
 The Agents widget is built on [Omarchy](https://github.com/omacom/omarchy)'s agent usage collectors, account
 scripts and agent marks, by David Heinemeier Hansson and the Omarchy contributors, under the MIT License. Copies of
 those files are in `plasmoids/agents/contents/vendor/omarchy/`, unmodified, with Omarchy's `LICENSE` and a
@@ -240,8 +243,9 @@ the design of Omarchy's power panel and uses its battery glyphs (Nerd Font code 
 ## Trademarks
 
 Fixtures is an independent project. It is not affiliated with, sponsored or endorsed by Omarchy, Basecamp or KDE.
-Where these widgets follow Omarchy's design or use its scripts, they say so; they are not Omarchy's own. Names belong
-to their owners.
+Where these widgets follow Omarchy's design or use its scripts, they say so; they are not Omarchy's own. Names and logos
+belong to their owners, including the agent marks in the Agents widget: the MIT license covers the files, not the
+trademarks in them.
 
 ## License
 
