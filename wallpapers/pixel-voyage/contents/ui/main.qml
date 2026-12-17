@@ -3,11 +3,19 @@ import org.kde.plasma.plasmoid
 import org.kde.plasma.plasma5support as P5Support
 import "Scene.js" as Scene
 import "WordSource.js" as Source
+import "Matrix.js" as Matrix
+import "Starfield.js" as Starfield
+import "Flame.js" as Flame
+import "Life.js" as Life
+import "Plasma.js" as Plasma
 
 WallpaperItem {
     id: root
     accentColor: "#9eb8ff"
     clip: true
+
+    readonly property string mode: root.configuration.Mode || "space"
+    readonly property bool isSpace: mode === "space"
 
     property string osName: ""
     property bool wordDirty: true
@@ -22,6 +30,12 @@ WallpaperItem {
 
         function onWordChanged() {
             root.wordDirty = true
+            field.requestPaint()
+        }
+
+        function onModeChanged() {
+            field.ensurePlates()
+            field.lastFrame = 0
             field.requestPaint()
         }
     }
@@ -58,6 +72,7 @@ WallpaperItem {
         property real elapsed: 0
         property double lastFrame: 0
         property int wordCycle: -1
+        property bool platesLoaded: false
         readonly property var plates: ({
             earth: Qt.resolvedUrl("EarthOrbit.jpg").toString(),
             hole: Qt.resolvedUrl("BlackHole.jpg").toString(),
@@ -68,19 +83,28 @@ WallpaperItem {
         readonly property real duration: 300
 
         // Render fewer pixels on large monitors, then scale the whole painted item.
-        readonly property real renderScale: Math.min(1, 1920 / Math.max(1, parent.width),
-                                                     1200 / Math.max(1, parent.height))
+        readonly property real renderScale: root.isSpace
+            ? Math.min(1, 1920 / Math.max(1, parent.width), 1200 / Math.max(1, parent.height))
+            : Math.min(1, 1600 / Math.max(1, parent.width), 1000 / Math.max(1, parent.height))
+
+        function ensurePlates() {
+            if (root.isSpace && !platesLoaded && available) {
+                for (const name in plates)
+                    loadImage(plates[name])
+                platesLoaded = true
+            }
+        }
 
         Timer {
             interval: 33
             repeat: true
-            running: field.visible && field.elapsed < field.duration
+            // Classic themes animate forever; Space rests after its budget.
+            running: field.visible && (root.isSpace ? field.elapsed < field.duration : true)
             onRunningChanged: field.lastFrame = 0
             onTriggered: {
                 const now = Date.now()
                 if (field.lastFrame)
-                    field.elapsed = Math.min(field.duration,
-                                             field.elapsed + Math.max(0, now - field.lastFrame) / 1000)
+                    field.elapsed = field.elapsed + Math.max(0, now - field.lastFrame) / 1000
                 field.lastFrame = now
                 field.requestPaint()
             }
@@ -88,11 +112,8 @@ WallpaperItem {
 
         onCanvasSizeChanged: requestPaint()
         onAvailableChanged: {
-            if (available) {
-                for (const name in plates)
-                    loadImage(plates[name])
-                requestPaint()
-            }
+            ensurePlates()
+            requestPaint()
         }
         onImageLoaded: requestPaint()
 
@@ -100,20 +121,40 @@ WallpaperItem {
             if (canvasSize.width < 42 || canvasSize.height < 24)
                 return
             const ctx = getContext("2d")
-            const cycle = Math.floor(elapsed / Scene.cycleLength)
-            if (root.wordDirty || cycle !== wordCycle) {
-                root.refreshWord()
-                wordCycle = cycle
+            if (root.isSpace) {
+                const cycle = Math.floor(elapsed / Scene.cycleLength)
+                if (root.wordDirty || cycle !== wordCycle) {
+                    root.refreshWord()
+                    wordCycle = cycle
+                }
+                // Leave the starship at its destination when the animation budget ends.
+                const phase = elapsed >= duration ? Scene.restPhase : elapsed % Scene.cycleLength
+                Scene.draw(ctx, canvasSize.width, canvasSize.height, phase, cycle, {
+                    earth: isImageLoaded(plates.earth) ? plates.earth : "",
+                    hole: isImageLoaded(plates.hole) ? plates.hole : "",
+                    nebula: isImageLoaded(plates.nebula) ? plates.nebula : "",
+                    starship: isImageLoaded(plates.starship) ? plates.starship : "",
+                    destination: isImageLoaded(plates.destination) ? plates.destination : ""
+                })
+                return
             }
-            // Leave the starship at its destination when the animation budget ends.
-            const phase = elapsed >= duration ? Scene.restPhase : elapsed % Scene.cycleLength
-            Scene.draw(ctx, canvasSize.width, canvasSize.height, phase, cycle, {
-                earth: isImageLoaded(plates.earth) ? plates.earth : "",
-                hole: isImageLoaded(plates.hole) ? plates.hole : "",
-                nebula: isImageLoaded(plates.nebula) ? plates.nebula : "",
-                starship: isImageLoaded(plates.starship) ? plates.starship : "",
-                destination: isImageLoaded(plates.destination) ? plates.destination : ""
-            })
+            switch (root.mode) {
+                case "matrix":
+                    Matrix.draw(ctx, canvasSize.width, canvasSize.height, elapsed)
+                    break
+                case "starfield":
+                    Starfield.draw(ctx, canvasSize.width, canvasSize.height, elapsed)
+                    break
+                case "flame":
+                    Flame.draw(ctx, canvasSize.width, canvasSize.height, elapsed)
+                    break
+                case "life":
+                    Life.draw(ctx, canvasSize.width, canvasSize.height, elapsed)
+                    break
+                default:
+                    Plasma.draw(ctx, canvasSize.width, canvasSize.height, elapsed)
+                    break
+            }
         }
     }
 }

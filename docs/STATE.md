@@ -6,13 +6,14 @@ As of: 2026-11-27
 
 - **Agents 1.3.4** updates installed global mise agent CLIs tracking latest daily by default.
   General settings can disable updates. The widget installer and KDE CLI setup print the mise path.
-- **Pixel Voyage 2.0.0** is a standalone KDE Plasma 6 lock-screen wallpaper under
-  `wallpapers/pixel-voyage/`. Its 96-second loop includes a synchronized constellation barrage, a rotating
-  Earth fracture, galaxy bursts, and a starship jump to warp. On Bazzite 45 with Plasma 6.8.3, a clean per-user
-  install preserved all nine runtime files. Offscreen Qt verified the Earth split, galaxy bursts, and starship
-  sequences. Version 2.0.0 adds the Word setting (empty shows the OS name and the time); it ran in
-  `kscreenlocker_greet --testing` on CachyOS with Plasma 6.8.3 for three minutes with no QML errors.
-  Unlocking from a real lock is still to be checked.
+- **Pixel Voyage 2.1.0** is a standalone KDE Plasma 6 lock-screen wallpaper under
+  `wallpapers/pixel-voyage/`. A **Theme picker** in its settings chooses the space animation
+  (default) or one of five modernised classic screensavers: Matrix rain, starfield warp, flame,
+  Game of Life and plasma. The classic themes are drawn procedurally (no bitmaps), animate
+  continuously, and load no plates; measured in `kscreenlocker_greet --testing` here they run
+  ~261–279 MB versus ~304 MB for Space, with no QML errors. Space keeps its 96-second loop
+  (constellation barrage, Earth fracture, galaxy bursts, starship warp) and the Word setting
+  (empty shows the OS name and the time).
 
 - **agents 1.0.0** loads in plasmawindowed and in the panel with no QML errors (Plasma 6.8.0, Omarchy, aarch64).
   - Shows usage meters and reset countdowns from Omarchy's records, with today's tokens, prompts and sessions.
