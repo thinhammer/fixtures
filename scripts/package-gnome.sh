@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Build standard GNOME Shell extension ZIPs. Run without arguments for all four.
+# Build standard GNOME Shell extension ZIPs. Run without arguments for all three.
 set -euo pipefail
 cd -- "$(dirname -- "$0")/.."
 
 widgets=("$@")
-(("${#widgets[@]}")) || widgets=(agents power tailscale update)
+(("${#widgets[@]}")) || widgets=(agents power tailscale)
 for widget in "${widgets[@]}"; do
     case "$widget" in
-        agents|power|tailscale|update) ;;
+        agents|power|tailscale) ;;
         *) printf 'Unknown GNOME widget: %s\n' "$widget" >&2; exit 2 ;;
     esac
 done
