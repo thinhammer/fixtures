@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="340" viewBox="0 0 440 340">
+<defs><radialGradient id="hide" cx=".53" cy=".22" r=".77"><stop offset="0.00" stop-color="#689799"/><stop offset="0.33" stop-color="#324655"/><stop offset="0.67" stop-color="#161d2e"/><stop offset="1.00" stop-color="#070c15"/></radialGradient>
+<linearGradient id="chin" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#4b6670"/><stop offset="0.50" stop-color="#20313d"/><stop offset="1.00" stop-color="#090c15"/></linearGradient>
+<linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#6b9b98"/><stop offset="0.50" stop-color="#253844"/><stop offset="1.00" stop-color="#121620"/></linearGradient>
+</defs>
+<path fill="#cce0cf" stroke="none" stroke-width="1" d="M414 227 q-1 -24 -15 -67 Q415 199 423 224Z"/>
+<path fill="#cce0cf" stroke="none" stroke-width="1" d="M400 233 q-1 -24 -15 -42 Q401 205 409 230Z"/>
+<path fill="#cce0cf" stroke="none" stroke-width="1" d="M383 240 q-1 -24 -15 -69 Q384 212 392 237Z"/>
+<path fill="#cce0cf" stroke="none" stroke-width="1" d="M365 246 q-1 -24 -15 -36 Q366 218 374 243Z"/>
+<path fill="#cce0cf" stroke="none" stroke-width="1" d="M351 250 q-1 -24 -15 -59 Q352 222 360 247Z"/>
+<path fill="#cce0cf" stroke="none" stroke-width="1" d="M331 251 q-1 -24 -15 -31 Q332 223 340 248Z"/>
+<path fill="#cce0cf" stroke="none" stroke-width="1" d="M317 252 q-1 -24 -15 -48 Q318 224 326 249Z"/>
+<path fill="#cce0cf" stroke="none" stroke-width="1" d="M301 253 q-1 -24 -15 -31 Q302 225 310 250Z"/>
+<path fill="#cce0cf" stroke="none" stroke-width="1" d="M284 250 q-1 -24 -15 -33 Q285 222 293 247Z"/>
+<path fill="#cce0cf" stroke="none" stroke-width="1" d="M270 248 q-1 -24 -15 -20 Q271 220 279 245Z"/>
+
+<path fill="url(#chin)" d="M211 229 Q292 276 426 209 Q414 260 365 283 L374 302 349 290 Q258 328 204 279Z"/>
+<path fill="none" stroke="#708989" stroke-width="6" d="M247 245 Q330 266 424 213"/>
+<path fill="none" stroke="#365364" stroke-width="3" d="M268 270 Q330 283 386 249 M278 282 Q313 289 347 273"/>
+
+</svg>

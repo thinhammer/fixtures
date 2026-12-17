@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<defs><radialGradient id="hide" cx=".53" cy=".22" r=".77"><stop offset="0.00" stop-color="#689799"/><stop offset="0.33" stop-color="#324655"/><stop offset="0.67" stop-color="#161d2e"/><stop offset="1.00" stop-color="#070c15"/></radialGradient>
+<linearGradient id="chin" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#4b6670"/><stop offset="0.50" stop-color="#20313d"/><stop offset="1.00" stop-color="#090c15"/></linearGradient>
+<linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#6b9b98"/><stop offset="0.50" stop-color="#253844"/><stop offset="1.00" stop-color="#121620"/></linearGradient>
+</defs>
+<path fill="url(#ridge)" d="M107 292 Q110 216 185 138 L225 167 Q172 168 107 292"/>
+<path fill="#0b1724" d="M118 260 Q142 162 244 177 Q201 188 182 232Z"/>
+<path d="M119 272 Q160 237 183 238 M98 300 L139 266 M91 356 L124 293 M87 389 L120 334" fill="none" stroke="#557078" stroke-width="4"/>
+<g transform="translate(176 207) scale(1.9)"><ellipse rx="15" ry="12" fill="#0b1522"/><circle r="10" fill="#a0e9cf"/><circle r="8.4" fill="#02060b"/><circle cx="-3" cy="-4" r="2.3" fill="#e2ffff"/><circle cx="4" cy="3" r="1" fill="#73969e"/></g>
+</svg>

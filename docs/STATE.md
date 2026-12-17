@@ -4,13 +4,18 @@ As of: 2026-12-17
 
 ## Working
 
+- **Deep Dive** (wallpapers/deep-dive) follows the dolphin beneath the surface, then passes reef sharks, a manta ray, a humpback and a giant squid. An anglerfish turns under its golden lure before the dolphin returns and waves goodbye. Deep Dive bends the dolphin and anglerfish tails as part of each body with `swim.frag`. Rebuild the water shader with `qsb --qt6 -o dive.frag.qsb dive.frag` in `contents/shaders` after editing it.
+
 - **Agents 1.3.4** updates installed global mise agent CLIs tracking latest daily by default.
   General settings can disable updates. The widget installer and KDE CLI setup print the mise path.
 - **Screensavers tray widget 1.0.0** (2026-12-17, `plasmoids/screensavers/`): choose, preview, start now, start and
   screen-off times. Ships in `fixtures-screensavers`.
 - **Split native packages** (2026-12-17): `fixtures` (everything, now including the wallpapers), `fixtures-agents`,
-  `fixtures-power`, `fixtures-screensavers` (Pixel Voyage, Flame, Starfield, Plasma, Matrix Rain, Life). Jigs (arch-apps) has an entry for each; they need a Fixtures release
+  `fixtures-power`, `fixtures-screensavers` (Pixel Voyage, Deep Dive, Lava Lamp, Flame, Starfield, Plasma, Matrix Rain, Life). Jigs (arch-apps) has an entry for each; they need a Fixtures release
   that holds these packages.
+- **Deep Dive 1.0.0 and Lava Lamp 1.0.0** (2026-12-17, `wallpapers/deep-dive/`, `wallpapers/lava-lamp/`): Deep Dive is
+  one background shader with SVG creatures animated on top; Lava Lamp is one shader. Both checked in offscreen
+  renders and on the lock screen greeter on one aarch64 Plasma machine only.
 - **Omarchy Update widget removed** (2026-12-17, both Plasma and GNOME): no value over Omarchy's own updater. Older
   entries below that mention it describe releases that had it.
 - **Pixel Voyage 2.2.0** is a standalone KDE Plasma 6 lock-screen wallpaper under

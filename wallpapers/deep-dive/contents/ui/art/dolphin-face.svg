@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="980" viewBox="0 0 600 980">
+<defs>
+<radialGradient id="a" cx=".39" cy=".18" r=".76"><stop stop-color="#98e9f5"/><stop offset=".42" stop-color="#3da8ce"/><stop offset=".84" stop-color="#1f679f"/><stop offset="1" stop-color="#104677"/></radialGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2=".9"><stop stop-color="#fffee8"/><stop offset=".5" stop-color="#c2f2f3"/><stop offset="1" stop-color="#61b6d9"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2a88ba"/><stop offset=".5" stop-color="#7fcedd"/><stop offset="1" stop-color="#d5f6ed"/></linearGradient>
+</defs>
+<path fill="url(#a)" stroke="#153860" stroke-width="6" d="M274 135 Q252 75 305 12 Q353 88 332 135Z"/>
+<path fill="url(#a)" stroke="#153860" stroke-width="6" d="M276 796 Q166 579 160 360 C70 251 111 85 300 85 C489 85 530 251 440 360 Q434 579 324 796
+ Q317 817 352 828 C410 842 447 889 462 948 Q423 918 378 919 Q323 918 300 870
+ Q277 918 222 919 Q177 918 138 948 C153 889 190 842 248 828 Q283 817 276 796Z"/>
+<path fill="url(#b)" d="M300 830 Q293 827 289 812 Q216 540 175 350 Q149 320 143 286 Q300 225 457 286 Q451 320 425 350 Q384 540 311 812 Q307 827 300 830Z"/>
+<path fill="#1777a6" d="M132 262 Q151 174 221 231 Q153 210 132 262 M468 262 Q449 174 379 231 Q447 210 468 262"/>
+<path fill="#f9ffff" opacity=".58" d="M168 176 Q237 77 348 111 Q235 113 168 176"/>
+<path fill="#285a81" d="M162 290 Q196 268 233 274 Q295 238 367 274 Q404 268 438 290 Q405 361 300 360 Q195 361 162 290"/>
+<path fill="#1c243e" d="M157 290 Q205 326 300 310 Q395 326 443 290 Q300 508 157 290"/>
+<path fill="#ed858a" d="M234 366 Q300 328 366 366 Q300 411 234 366"/>
+<path fill="url(#b)" stroke="#227598" stroke-width="4" d="M157 290 Q300 465 443 290 Q413 370 359 399 Q300 428 241 399 Q187 370 157 290"/>
+<path fill="url(#c)" stroke="#20597b" stroke-width="4" d="M155 291 Q207 308 231 269 C261 228 339 228 369 269 Q393 308 445 291 Q421 304 387 316 Q300 393 213 316 Q179 304 155 291"/>
+<path d="M247 276 Q292 235 355 272 Q302 252 247 276" fill="#c8fbff"/>
+<path d="M156 291 Q185 307 213 316 Q300 393 387 316 Q415 307 444 291" stroke="#0c2942" stroke-width="7" stroke-linecap="round" fill="none"/>
+</svg>

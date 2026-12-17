@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="-100 0 900 500">
+<defs>
+<linearGradient id="sea" x1=".44" y1="0" x2=".54" y2=".98"><stop stop-color="#82e3f6"/><stop offset=".27" stop-color="#359bc4"/><stop offset=".64" stop-color="#186098"/><stop offset="1" stop-color="#103463"/></linearGradient>
+<linearGradient id="milk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffbe7"/><stop offset=".68" stop-color="#b4e6eb"/><stop offset="1" stop-color="#61b5d7"/></linearGradient>
+</defs>
+<!-- Far flipper, melon, beak and swept dorsal fin. -->
+<path fill="#174a79" d="M549 209 Q577 260 535 310 Q615 267 594 209Z"/>
+<path fill="url(#sea)" stroke="#10345b" stroke-width="5" stroke-linejoin="round" d="M90 251 Q187 173 305 136 Q326 90 273 54 C346 55 397 81 433 108 Q676 67 700 179 Q714 188 774 186 C803 188 788 215 760 223 Q718 239 642 233 C511 272 372 197 120 280
+ Q83 291 66 342 Q40 398 -49 417 Q-18 371 -11 333 Q-5 293 40 273
+ Q-12 245 -17 213 Q-26 162 -61 136 Q36 146 63 221 Q74 251 90 251Z"/>
+<path fill="url(#milk)" d="M86 266 Q280 189 455 194 Q557 201 595 190 Q647 177 690 201 Q733 216 779 202 Q753 233 642 230 C507 269 372 195 121 274 Q102 279 86 266Z"/>
+<path fill="#123f69" d="M601 195 Q641 209 669 199 Q745 211 785 196 Q758 217 671 207 Q623 217 601 195"/>
+<path fill="#12416e" d="M309 134 Q338 94 280 58 Q335 67 382 113Z"/>
+<path fill="url(#sea)" stroke="#194d74" stroke-width="4" d="M543 197 Q513 277 400 301 Q448 273 456 214"/>
+<path stroke="#aaeff6" stroke-linecap="round" stroke-width="7" fill="none" d="M455 114 Q609 86 660 139 M651 213 Q710 226 759 211"/>
+<ellipse cx="626" cy="167" rx="22" ry="19" fill="#196293"/><circle cx="628" cy="167" r="15" fill="#071c38"/><circle cx="633" cy="162" r="6" fill="white"/>
+<path d="M-40 150 Q31 169 57 231 Q21 181 -40 150 M-28 398 Q25 373 60 313 Q38 376 -28 398" fill="#98dff0"/>
+</svg>

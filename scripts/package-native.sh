@@ -42,8 +42,8 @@ describe() {
             rpm_depends='plasma5support, jq, upower' ;;
         fixtures-screensavers)
             # Named one by one, so a screensaver ships only once it is ready.
-            items='screensavers pixel-voyage flame starfield plasma matrix-rain life' compat=false
-            description='Screensavers for KDE Plasma 6: take a voyage through the creation of the universe, and relive the classic days with modern versions of Flame, Starfield, Plasma, digital rain and the Game of Life'
+            items='screensavers pixel-voyage deep-dive lava-lamp flame starfield plasma matrix-rain life' compat=false
+            description='Screensavers for KDE Plasma 6: take a voyage through the creation of the universe or dive to the floor of the sea, and relive the classic days with modern versions of Flame, Starfield, Plasma, Lava Lamp, digital rain and the Game of Life'
             arch_depends="'plasma5support' 'jq'"
             deb_depends='qml6-module-org-kde-plasma-plasma5support, jq'
             rpm_depends='plasma5support, jq' ;;

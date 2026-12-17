@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="-200 0 1000 600">
+<defs>
+<radialGradient id="sea" cx=".72" cy=".07" r=".94">
+<stop stop-color="#86e9d0"/><stop offset=".22" stop-color="#36a7a9"/><stop offset=".55" stop-color="#195781"/><stop offset=".78" stop-color="#172d58"/><stop offset="1" stop-color="#111632"/></radialGradient>
+<linearGradient id="chin" x1=".62" y1="0" x2=".39" y2="1">
+<stop stop-color="#78dfcd"/><stop offset=".56" stop-color="#388aa2"/><stop offset="1" stop-color="#154065"/></linearGradient>
+<linearGradient id="comb" x1=".5" y1="0" x2=".5" y2="1">
+<stop stop-color="#ffbd75"/><stop offset=".4" stop-color="#ca5f63"/><stop offset="1" stop-color="#352049"/></linearGradient>
+<linearGradient id="r" x1="0" y1=".5" x2="1" y2=".5"><stop stop-color="#ffe7a1"/><stop offset=".16" stop-color="#ff9a60"/><stop offset=".68" stop-color="#973758"/><stop offset="1" stop-color="#24305f"/></linearGradient></defs>
+<!-- A low, scalloped dorsal comb and translucent anal fin. -->
+<path fill="url(#comb)" stroke="#f99b79" stroke-width="3" d="M132 323 Q191 251 131 174 Q170 197 197 193 Q197 160 168 130 Q219 153 236 152 Q240 110 215 88 Q274 119 298 115 L292 72 Q344 128 413 151 L257 317Z"/>
+<path fill="none" stroke="#fde2a2" opacity=".59" stroke-width="4" d="M143 184 Q206 231 206 283 M179 140 Q238 191 238 235 M227 98 Q274 145 285 197 M300 86 L339 171"/>
+<path fill="url(#comb)" d="M142 385 Q188 422 153 480 L214 469 L210 512 Q271 490 270 532 L358 490Z"/>
+<path d="M18 315 C-34 298 -122 199 -128 279 Q-184 271 -161 325 Q-199 363 -157 390 Q-163 434 -112 423 Q-93 476 -42 424 Q-13 398 21 389 L71 376 L71 326Z" fill="url(#r)" stroke="#301c45" stroke-width="6"/>
+<path d="M24 336 Q-54 330 -124 281 M22 346 Q-65 348 -157 326 M24 356 Q-61 363 -153 388 M22 368 Q-48 379 -110 422" stroke="#752955" stroke-linecap="round" fill="none" stroke-width="6"/>
+<path d="M-19 330 L-89 279 M-27 342 L-133 303 M-36 354 L-156 355 M-32 369 L-130 408 M-22 385 L-82 428" stroke="#ffd690" stroke-width="3" fill="none"/>
+<!-- A broad forehead and heavy lower lip, tapering to the caudal peduncle. -->
+<path fill="url(#sea)" stroke="#102749" stroke-width="7" d="M-30 301 C141 345 183 171 338 145 Q384 136 433 147 Q547 124 588 204 Q627 246 635 300 Q677 305 652 357 Q683 403 640 452 Q567 553 414 552 C278 552 221 493 168 441 Q113 382 -24 401 Q14 350 -30 301Z"/>
+<path fill="url(#chin)" d="M211 454 Q292 491 327 439 Q380 378 469 392 L651 350 Q672 441 573 500 Q430 596 270 490Z"/>
+<path d="M95 330 Q157 314 215 235 Q302 125 427 152 Q222 158 191 317 Q146 348 95 330" fill="#66efde" opacity=".47"/>
+<path d="M305 188 Q348 155 446 164 M476 153 Q534 150 564 185" fill="none" stroke="#c9fff1" stroke-width="7" stroke-linecap="round"/>
+<path d="M99 365 Q191 360 211 291 Q197 370 99 365 M174 383 Q241 347 255 257 Q246 375 174 383 M277 237 Q261 344 239 365 Q307 292 277 237" fill="#0b3863" opacity=".72"/>
+<g fill="#9bffec">
+<circle cx="105" cy="344" r="5"/><circle cx="137" cy="335" r="6"/><circle cx="168" cy="318" r="8"/><circle cx="197" cy="293" r="6"/><circle cx="219" cy="267" r="5"/><circle cx="252" cy="226" r="5"/><circle cx="268" cy="211" r="3"/><circle cx="277" cy="228" r="3"/>
+<circle cx="256" cy="441" r="4"/><circle cx="276" cy="454" r="6"/><circle cx="305" cy="463" r="8"/>
+</g>
+<g fill="#8bdacf" opacity=".45">
+<circle cx="178" cy="361" r="6"/><circle cx="157" cy="372" r="4"/><circle cx="201" cy="354" r="4"/><circle cx="332" cy="194" r="6"/><circle cx="312" cy="205" r="5"/><circle cx="325" cy="219" r="3"/>
+</g>
+<path d="M350 515 Q451 552 569 491 M372 528 Q408 539 451 533" stroke="#82c7cb" fill="none" stroke-width="3" opacity=".6"/>
+</svg>

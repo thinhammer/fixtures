@@ -1,0 +1,33 @@
+// Lava Lamp: wax rising and falling, all drawn by lava.frag.
+import QtQuick
+
+Item {
+    id: view
+
+    // The animation stops and the screen goes dark after this long.
+    property real limit: 300
+    property int frame: 0
+    readonly property int interval: 40
+    readonly property real time: frame * interval / 1000
+    readonly property bool running: time < limit
+
+    Rectangle {
+        anchors.fill: parent
+        color: "#000000"
+    }
+
+    ShaderEffect {
+        anchors.fill: parent
+        visible: view.running
+        property real time: view.time
+        property size area: Qt.size(width, height)
+        fragmentShader: "../shaders/lava.frag.qsb"
+    }
+
+    Timer {
+        interval: view.interval
+        repeat: true
+        running: view.visible && view.running
+        onTriggered: view.frame++
+    }
+}

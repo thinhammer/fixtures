@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220" viewBox="0 0 360 220">
+<defs><linearGradient id="throat" x1=".5" y1="0" x2=".5" y2="1"><stop stop-color="#08102a"/><stop offset=".64" stop-color="#2f1332"/><stop offset="1" stop-color="#8f3258"/></linearGradient>
+<linearGradient id="lip" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#acede3"/><stop offset="1" stop-color="#225675"/></linearGradient></defs>
+<path d="M12 76 C127 85 183 -45 345 52 Q360 172 214 199 Q75 221 12 76Z" fill="url(#throat)" stroke="#0b2040" stroke-width="15" stroke-linejoin="round"/>
+<path d="M92 166 Q151 95 265 155 L210 194Z" fill="#b64962"/>
+<path d="M101 167 Q164 107 235 148 Q160 128 118 178" fill="#f18b7f"/>
+<path fill="#ffefcb" stroke="#dab7a0" stroke-width="1.5" d="M45 75 L76 109 65 70 91 88 85 61 121 110 Q111 72 116 51 L139 80 138 40 168 96 Q157 65 166 31 L180 57 188 24 205 110 Q208 61 222 20 L238 69 249 21 253 94 Q263 54 279 26 L277 71 305 35 Q293 60 291 112 L326 44 320 94 341 54 Q275 2 183 21 Q132 32 45 75Z"/>
+<path fill="#ddfcf2" d="M42 118 L80 147 69 97 110 169 103 126 138 183 Q128 146 145 105 L169 185 186 142 199 193 Q237 135 232 93 L252 170 271 120 275 160 Q303 119 308 92 L307 143 339 87 Q321 169 216 193 Q99 211 42 118Z"/>
+<path fill="none" stroke="url(#lip)" stroke-linecap="round" stroke-width="13" d="M19 82 Q88 228 221 197 Q349 169 350 61"/>
+<path fill="none" stroke="#0c2341" stroke-linecap="round" stroke-width="10" d="M10 83 C130 76 176 -42 346 52"/>
+<path fill="none" stroke="#8ee0d9" stroke-width="4" stroke-linecap="round" d="M51 65 Q81 60 151 24 M279 17 L324 34"/>
+</svg>

@@ -8,6 +8,8 @@ import "../../wallpapers/starfield/contents/ui"
 import "../../wallpapers/matrix-rain/contents/ui"
 import "../../wallpapers/life/contents/ui"
 import "../../wallpapers/pixel-voyage/contents/ui"
+import "../../wallpapers/deep-dive/contents/ui"
+import "../../wallpapers/lava-lamp/contents/ui"
 
 Item {
     width: 640
@@ -23,6 +25,8 @@ Item {
     Component { id: matrix; MatrixView {} }
     Component { id: life; LifeView {} }
     Component { id: warp; WarpScene {} }
+    Component { id: dive; DeepDiveView {} }
+    Component { id: lava; LavaView {} }
     Component { id: voyage; VoyageView { duration: 0.0001 } }
 
     TestCase {
@@ -152,6 +156,46 @@ Item {
                 compare(request.responseText, item.painter.record[name], name + " (run scripts/wallpaper-sprites.sh)")
                 verify(item.painter.urls[name].indexOf("data:") !== 0)
             }
+        }
+
+        // The dive must end where it began, or the loop jumps.
+        function test_dive_loops_back_to_the_sunset() {
+            failOnWarning(/(DeepDiveView|Swimmer)\.qml/)
+            const item = createTemporaryObject(dive, parent, { width: 640, height: 400, z: 1 })
+            item.limit = 100000
+            item.elapsed = 0
+            wait(500)
+            const start = grabImage(item)
+            item.elapsed = 89.95
+            wait(300)
+            const end = grabImage(item)
+            for (const at of [[60, 60], [320, 150], [500, 300], [100, 370]])
+                verify(Math.abs(start.red(at[0], at[1]) - end.red(at[0], at[1])) < 30
+                       && Math.abs(start.blue(at[0], at[1]) - end.blue(at[0], at[1])) < 30, "jump at " + at)
+            item.elapsed = 30
+            wait(400)
+            const reef = grabImage(item)
+            verify(reef.blue(320, 40) > reef.red(320, 40), "no water at the reef")
+        }
+
+        // Separate pieces of wax with dark liquid between them, not one mass.
+        function test_lava_lamp_has_liquid_between_the_wax() {
+            const item = createTemporaryObject(lava, parent, { width: 640, height: 400, z: 1 })
+            wait(400)
+            const image = grabImage(item)
+            let changes = 0, liquid = 0
+            for (const y of [100, 200, 300]) {
+                let last = false
+                for (let x = 0; x < 640; x += 4) {
+                    const isWax = image.red(x, y) > 90
+                    if (!isWax) liquid++
+                    if (x && isWax !== last) changes++
+                    last = isWax
+                }
+            }
+            // Mostly liquid, with several separate pieces in it.
+            verify(liquid > 240, "liquid " + liquid)
+            verify(changes >= 8, "changes " + changes)
         }
 
         function test_stops_when_the_time_is_up() {

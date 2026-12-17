@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400" viewBox="0 0 1000 400">
+<defs>
+<linearGradient id="mantle" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb39d"/><stop offset=".3" stop-color="#b25763"/><stop offset=".76" stop-color="#682940"/><stop offset="1" stop-color="#301939"/></linearGradient>
+</defs>
+<path fill="#792e51" d="M769 187 Q818 92 893 90 Q943 104 989 201 Q947 293 860 303 Q806 273 766 225Z"/>
+<path fill="#b3647b" d="M803 147 Q899 35 977 180 Q899 53 803 147"/>
+<g stroke="#bd6475" fill="none" stroke-linecap="round">
+<path stroke-width="9" d="M524 185 C431 204 341 91 199 134 S83 178 25 117 M523 226 C372 211 297 347 150 282 T15 264"/>
+<path stroke-width="16" d="M500 178 Q436 139 348 155 T207 110 M506 228 Q421 289 349 266 T237 306 M525 202 Q393 152 307 207 T154 206 M510 211 C404 199 338 267 294 239 S236 180 187 189"/>
+<path stroke-width="19" d="M45 142 Q24 127 18 107 M45 246 Q24 240 11 269"/>
+</g>
+<path d="M603 145 Q830 111 995 202 Q783 296 593 251 L582 235 Q541 252 474 224 Q498 203 474 174 Q523 147 582 162Z" fill="url(#mantle)"/>
+<path fill="#ed99a1" d="M600 143 Q635 196 603 250 Q615 196 600 143 M642 163 Q745 134 904 179 Q779 155 642 163"/>
+<circle cx="543" cy="194" r="38" fill="#4a1e38"/><circle cx="543" cy="194" r="30" fill="#e6b186"/><circle cx="541" cy="194" r="25" fill="#09142a"/><circle cx="531" cy="184" r="8" fill="#f7fcff"/>
+<path d="M655 226 Q784 242 921 204" stroke="#ffd2a8" stroke-width="5" stroke-dasharray="4 15" fill="none"/>
+</svg>

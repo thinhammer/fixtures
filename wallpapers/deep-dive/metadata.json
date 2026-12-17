@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Authors": [{ "Name": "thinhammer" }],
+        "Id": "com.github.jc372.deep-dive",
+        "Name": "Deep Dive",
+        "Description": "A 90-second dive from a sunset surface through a reef, twilight jellyfish and an abyss anglerfish to glowing vents, then back up to the surface",
+        "Icon": "preferences-desktop-wallpaper",
+        "License": "MIT",
+        "Version": "1.0.0"
+    },
+    "X-KDE-ParentApp": "org.kde.plasmashell",
+    "X-JC372-DefaultOff": "true"
+}

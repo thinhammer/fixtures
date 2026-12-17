@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+    <kcfgfile name=""/>
+    <group name="General">
+        <entry name="Scene" type="Int">
+            <label>0 plays the whole 90-second story; 1 to 5 repeat one scene</label>
+            <default>0</default>
+        </entry>
+    </group>
+</kcfg>

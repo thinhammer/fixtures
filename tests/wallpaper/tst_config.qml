@@ -13,7 +13,7 @@ Item {
         when: windowShown
 
         function test_pages_load_data() {
-            return ["flame", "life", "matrix-rain", "plasma", "starfield", "pixel-voyage"]
+            return ["deep-dive", "flame", "lava-lamp", "life", "matrix-rain", "plasma", "starfield", "pixel-voyage"]
                 .map(name => ({ tag: name }))
         }
 
