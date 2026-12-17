@@ -71,10 +71,10 @@ function ensure(width, height) {
     fy = height * 0.44
     headR = Math.min(width, height) * 0.26
     var eyeGap = headR * 0.42
-    var eyeDrop = headR * 0.12
+    var eyeDrop = headR * 0.05
     eyeL = [fx - eyeGap, fy - eyeDrop]
     eyeR = [fx + eyeGap, fy - eyeDrop]
-    mouth = [fx, fy + headR * 0.52]
+    mouth = [fx, fy + headR * 0.62]
     eyeGrid = [[Math.floor(eyeL[0] / cell), Math.floor(eyeL[1] / cell)],
                [Math.floor(eyeR[0] / cell), Math.floor(eyeR[1] / cell)]]
     mouthGrid = [Math.floor(mouth[0] / cell), Math.floor(mouth[1] / cell)]
@@ -149,70 +149,130 @@ function updateEmbers(dt, width, height) {
     }
 }
 
-// The demon face, drawn behind the fire: horns, brow, glowing eyes and a
-// mouth, in dark embers with flickering glow.
+// The demon face, drawn behind the fire. A shaded skull with curved horns,
+// almond eyes, a brow ridge, nostrils and a fanged ember grin, lit warmly from
+// the flames below so it reads through the fire rather than as flat shapes.
 function drawFace(ctx, t) {
-    var flicker = 0.7 + 0.3 * Math.sin(t * 2.6)
-    var glow = 0.6 + 0.4 * Math.sin(t * 3.1 + 1)
+    var flicker = 0.75 + 0.25 * Math.sin(t * 2.4)
+    var grin = 0.7 + 0.3 * Math.sin(t * 1.7 + 0.8)
 
-    // Horns
-    ctx.fillStyle = "#1c0c06"
+    ctx.save()
+    ctx.translate(fx, fy)
+
+    // Curved horns, sweeping up and out from the temples.
+    ctx.lineCap = "round"
     for (var s = -1; s <= 1; s += 2) {
+        var hg = ctx.createLinearGradient(s * headR * 0.6, -headR * 0.5, s * headR * 1.4, -headR * 1.6)
+        hg.addColorStop(0, "#241108")
+        hg.addColorStop(1, "#0c0503")
+        ctx.strokeStyle = hg
+        ctx.lineWidth = headR * 0.22
         ctx.beginPath()
-        ctx.moveTo(fx + s * headR * 0.55, fy - headR * 0.55)
-        ctx.lineTo(fx + s * headR * 1.15, fy - headR * 1.35)
-        ctx.lineTo(fx + s * headR * 0.75, fy - headR * 0.45)
-        ctx.closePath()
-        ctx.fill()
+        ctx.moveTo(s * headR * 0.55, -headR * 0.55)
+        ctx.quadraticCurveTo(s * headR * 1.15, -headR * 0.9, s * headR * 1.25, -headR * 1.55)
+        ctx.stroke()
     }
 
-    // Head
-    ctx.fillStyle = "#2a1408"
+    // Skull: shaded from a warm core to a dark rim.
+    var skull = ctx.createRadialGradient(0, headR * 0.15, headR * 0.15, 0, 0, headR * 1.05)
+    skull.addColorStop(0, "#3f2110")
+    skull.addColorStop(0.7, "#261207")
+    skull.addColorStop(1, "#0d0603")
+    ctx.fillStyle = skull
     ctx.beginPath()
-    ctx.arc(fx, fy, headR, 0, Math.PI * 2)
+    ctx.arc(0, 0, headR, 0, Math.PI * 2)
     ctx.fill()
 
-    // Brow shadow
-    ctx.fillStyle = "#160a05"
+    // Warm rim light from the fire below.
+    ctx.save()
+    ctx.globalAlpha = 0.5 + 0.2 * flicker
+    var rim = ctx.createRadialGradient(0, headR * 0.6, headR * 0.2, 0, headR * 0.6, headR * 1.1)
+    rim.addColorStop(0, "rgba(255,140,50,0.55)")
+    rim.addColorStop(1, "rgba(255,120,40,0)")
+    ctx.fillStyle = rim
     ctx.beginPath()
-    ctx.moveTo(fx - headR * 0.9, fy - headR * 0.25)
-    ctx.lineTo(fx, fy - headR * 0.05)
-    ctx.lineTo(fx + headR * 0.9, fy - headR * 0.25)
-    ctx.lineTo(fx, fy - headR * 0.42)
+    ctx.arc(0, 0, headR, Math.PI * 0.15, Math.PI * 0.85)
+    ctx.fill()
+    ctx.restore()
+
+    // Brow ridge: a shadowed band over the eyes.
+    ctx.fillStyle = "#140a05"
+    ctx.beginPath()
+    ctx.moveTo(-headR * 0.85, -headR * 0.18)
+    ctx.quadraticCurveTo(0, -headR * 0.42, headR * 0.85, -headR * 0.18)
+    ctx.quadraticCurveTo(0, -headR * 0.02, -headR * 0.85, -headR * 0.18)
     ctx.closePath()
     ctx.fill()
 
-    // Glowing eyes
-    for (var i = 0; i < 2; i++) {
-        var e = i === 0 ? eyeL : eyeR
-        var g = ctx.createRadialGradient(e[0], e[1], 0, e[0], e[1], headR * 0.34)
-        g.addColorStop(0, "rgba(255,236,160," + (0.9 * flicker) + ")")
-        g.addColorStop(0.45, "rgba(255,120,30," + (0.55 * flicker) + ")")
-        g.addColorStop(1, "rgba(120,30,0,0)")
-        ctx.fillStyle = g
+    // Almond eyes, tilted inward, glowing.
+    var eyeGap = headR * 0.42
+    var eyeY = -headR * 0.05
+    var eyeR = headR * 0.22
+    for (var i = -1; i <= 1; i += 2) {
+        var ex = i * eyeGap
+        ctx.save()
+        ctx.translate(ex, eyeY)
+        ctx.rotate(i * -0.28)
+        ctx.scale(1.4, 0.85)
+        var eg = ctx.createRadialGradient(0, 0, 0, 0, 0, eyeR * 1.8)
+        eg.addColorStop(0, "rgba(255,240,190," + (0.95 * flicker) + ")")
+        eg.addColorStop(0.4, "rgba(255,130,40," + (0.7 * flicker) + ")")
+        eg.addColorStop(1, "rgba(120,30,0,0)")
+        ctx.fillStyle = eg
         ctx.beginPath()
-        ctx.arc(e[0], e[1], headR * 0.34, 0, Math.PI * 2)
+        ctx.arc(0, 0, eyeR * 1.8, 0, Math.PI * 2)
         ctx.fill()
-        // dark pupil void
-        ctx.fillStyle = "#0a0402"
+        ctx.scale(1 / 1.4, 1 / 0.85)
+        ctx.fillStyle = "#080302"
         ctx.beginPath()
-        ctx.arc(e[0], e[1], headR * 0.12, 0, Math.PI * 2)
+        ctx.ellipse(0, 0, eyeR * 1.1, eyeR * 0.55, 0, 0, Math.PI * 2)
         ctx.fill()
+        ctx.restore()
     }
 
-    // Mouth: a dark opening with ember glow inside
-    var mg = ctx.createRadialGradient(mouth[0], mouth[1], 0, mouth[0], mouth[1], headR * 0.55)
-    mg.addColorStop(0, "rgba(255,170,60," + (0.7 * glow) + ")")
-    mg.addColorStop(0.6, "rgba(180,40,0," + (0.4 * glow) + ")")
-    mg.addColorStop(1, "rgba(80,16,0,0)")
-    ctx.fillStyle = mg
-    ctx.beginPath()
-    ctx.arc(mouth[0], mouth[1], headR * 0.55, 0, Math.PI * 2)
-    ctx.fill()
+    // Nostrils.
     ctx.fillStyle = "#0b0402"
     ctx.beginPath()
-    ctx.ellipse(mouth[0], mouth[1], headR * 0.34, headR * 0.2, 0, 0, Math.PI * 2)
+    ctx.arc(-headR * 0.12, headR * 0.34, headR * 0.05, 0, Math.PI * 2)
+    ctx.arc(headR * 0.12, headR * 0.34, headR * 0.05, 0, Math.PI * 2)
     ctx.fill()
+
+    // Grinning mouth: ember glow behind a dark curve with fangs.
+    var mouthY = headR * 0.62
+    var mouthW = headR * 0.62
+    ctx.save()
+    var mg = ctx.createRadialGradient(0, mouthY, 0, 0, mouthY, mouthW * 1.3)
+    mg.addColorStop(0, "rgba(255,180,70," + (0.75 * grin) + ")")
+    mg.addColorStop(0.6, "rgba(190,50,0," + (0.45 * grin) + ")")
+    mg.addColorStop(1, "rgba(90,18,0,0)")
+    ctx.fillStyle = mg
+    ctx.beginPath()
+    ctx.arc(0, mouthY, mouthW * 1.3, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.restore()
+
+    ctx.fillStyle = "#0a0402"
+    ctx.beginPath()
+    ctx.moveTo(-mouthW, mouthY - headR * 0.05)
+    ctx.quadraticCurveTo(0, mouthY + headR * 0.3, mouthW, mouthY - headR * 0.05)
+    ctx.quadraticCurveTo(0, mouthY + headR * 0.05, -mouthW, mouthY - headR * 0.05)
+    ctx.closePath()
+    ctx.fill()
+
+    // Fangs.
+    ctx.fillStyle = "#e8d9c8"
+    ctx.globalAlpha = 0.85
+    for (var f = -1; f <= 1; f += 2) {
+        ctx.beginPath()
+        ctx.moveTo(f * mouthW * 0.55, mouthY - headR * 0.04)
+        ctx.lineTo(f * mouthW * 0.55 + f * headR * 0.06, mouthY - headR * 0.04)
+        ctx.lineTo(f * mouthW * 0.55 + f * headR * 0.03, mouthY + headR * 0.16)
+        ctx.closePath()
+        ctx.fill()
+    }
+    ctx.globalAlpha = 1
+
+    ctx.restore()
 }
 
 function draw(ctx, width, height, t) {
