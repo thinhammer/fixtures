@@ -4,6 +4,11 @@ import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 
 Kirigami.FormLayout {
+    id: appearanceRoot
+    twinFormLayouts: parentLayout
+    property var parentLayout
+    property alias formLayout: appearanceRoot
+
     property alias cfg_Word: word.text
 
     QQC2.TextField {

@@ -3,6 +3,11 @@ import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 
 Kirigami.FormLayout {
+    id: appearanceRoot
+    twinFormLayouts: parentLayout
+    property var parentLayout
+    property alias formLayout: appearanceRoot
+
     // This theme has no options; it is selected from the wallpaper list.
     QQC2.Label {
         wrapMode: Text.Wrap
