@@ -12,9 +12,17 @@ for name in "${names[@]}"; do
   version=$(jq -r .KPlugin.Version "plasmoids/$name/metadata.json")
   out="$PWD/dist/$name-$version.plasmoid"
   rm -f "$out"
-  # Only files git tracks, so nothing untracked in the checkout (caches, scratch files) ships.
+  # Only files git tracks, so nothing untracked in the checkout (caches, scratch files) ships. The repository's
+  # LICENSE goes at the archive's root too: a standalone .plasmoid is a redistribution of this MIT code.
   # -X: no extra attributes, so the builder's user and group ids aren't stored.
-  (cd "plasmoids/$name" && git ls-files -- metadata.json contents | zip -qX "$out" -@)
+  stage=$(mktemp -d); trap 'rm -rf "$stage"' EXIT
+  mkdir -p "$stage/pkg"
+  cp LICENSE "$stage/pkg/LICENSE"
+  git ls-files -z -- "plasmoids/$name/metadata.json" "plasmoids/$name/contents" |
+    tar --null -T - -cf - | tar -xf - -C "$stage" --strip-components=2
+  mv "$stage/metadata.json" "$stage/contents" "$stage/pkg/"
+  (cd "$stage/pkg" && zip -qXr "$out" metadata.json contents LICENSE)
+  rm -rf "$stage"; trap - EXIT
   echo "$out"
 done
 
