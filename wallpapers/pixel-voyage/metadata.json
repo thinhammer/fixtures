@@ -11,10 +11,10 @@
         ],
         "Id": "com.github.jc372.pixel-voyage",
         "Name": "Pixel Voyage",
-        "Description": "A lock-screen screensaver with a theme picker: the Pixel Voyage space animation (your word as a constellation), plus modernised Matrix rain, starfield, flame, Game of Life and plasma",
+        "Description": "A cinematic lock screen: your word, or your OS name and the time, forms a constellation, fires a star barrage and jumps to warp",
         "Icon": "preferences-desktop-wallpaper",
         "License": "MIT",
-        "Version": "2.1.0"
+        "Version": "2.2.0"
     },
     "X-KDE-ParentApp": "org.kde.plasmashell",
     "X-JC372-DefaultOff": "true"

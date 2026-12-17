@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "thinhammer"
+            }
+        ],
+        "Id": "com.github.jc372.flame",
+        "Name": "Flame",
+        "Description": "The classic flame screensaver, modernised: a heat field that rises through a fire palette, with wind and embers",
+        "Icon": "preferences-desktop-wallpaper",
+        "License": "MIT",
+        "Version": "1.0.0"
+    },
+    "X-KDE-ParentApp": "org.kde.plasmashell",
+    "X-JC372-DefaultOff": "true"
+}

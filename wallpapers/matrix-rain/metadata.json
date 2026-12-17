@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Authors": [{ "Name": "thinhammer" }],
+        "Id": "com.github.jc372.matrix-rain",
+        "Name": "Matrix Rain",
+        "Description": "A modernised digital rain: falling glyph columns with bright leading heads and colour accents",
+        "Icon": "preferences-desktop-wallpaper",
+        "License": "MIT",
+        "Version": "1.0.0"
+    },
+    "X-KDE-ParentApp": "org.kde.plasmashell",
+    "X-JC372-DefaultOff": "true"
+}

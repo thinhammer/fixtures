@@ -1,17 +1,20 @@
 # Pixel Voyage
 
-A lock-screen screensaver for KDE Plasma 6 with a **theme picker**. Choose one:
+A 96-second cinematic lock-screen animation for KDE Plasma 6. A word forms a constellation and fires a synchronized barrage across Earth. The etched planet fractures, and a black hole swallows the reformed letters. Meteor showers and galaxy bursts follow the nebula. The word then becomes a retro-futuristic starship, jumps to warp, and settles beside a ringed planet and distant galaxies.
 
-- **Space — Pixel Voyage** (default): a 96-second animation. A word forms a constellation and fires a synchronized barrage across Earth. The etched planet fractures, and a black hole swallows the reformed letters. Meteor showers and galaxy bursts follow the nebula. The word then becomes a retro-futuristic starship, jumps to warp, and settles beside a ringed planet and distant galaxies.
-- **Matrix rain**: falling glyph columns with bright leading heads and colour accents.
-- **Starfield warp**: classic 3D stars flying toward the viewer as light streaks, with depth fog and occasional warp surges.
-- **Flame**: the old X11 flame, modernised — a heat field that diffuses upward through a smooth fire palette, with wind drift and rising embers.
-- **Game of Life**: Conway's cells, recoloured by neighbourhood density, reseeded when the world goes sparse.
-- **Plasma**: the classic sine plasma field, mapped through a smooth palette.
+Set the word in the wallpaper's settings (**Word**, up to 24 letters, digits, spaces and `: - . / ' ! ?`). Leave it empty to show your OS name and the current time, refreshed at the start of each loop.
 
-The five classic themes are drawn procedurally (no bitmaps), so they use less memory than the Space theme and animate continuously.
+## Classic screensaver themes
 
-In the wallpaper's settings, pick the **Theme**. For the Space theme, set the **Word** (up to 24 letters, digits, spaces and `: - . / ' ! ?`); leave it empty to show your OS name and the current time, refreshed at the start of each loop.
+Five companion lock-screen wallpapers live beside Pixel Voyage in `wallpapers/`, each a separate selectable wallpaper in **Screen Locking → Appearance** with its own live preview:
+
+- **Matrix Rain** — falling glyph columns with bright leading heads and colour accents.
+- **Starfield Warp** — classic 3D stars flying toward the viewer as light streaks.
+- **Flame** — the old X11 flame, modernised, with wind drift and rising embers.
+- **Game of Life** — Conway's cells recoloured by neighbourhood density, auto-reseeded.
+- **Plasma** — the classic sine plasma field mapped through a smooth palette.
+
+They are drawn procedurally (no bitmaps) and animate continuously, so they are lighter than Pixel Voyage.
 
 Install for your user from the repository root.
 

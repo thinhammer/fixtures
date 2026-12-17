@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "thinhammer"
+            }
+        ],
+        "Id": "com.github.jc372.life",
+        "Name": "Game of Life",
+        "Description": "Conway's cells recoloured by neighbourhood density, reseeded when the world goes sparse",
+        "Icon": "preferences-desktop-wallpaper",
+        "License": "MIT",
+        "Version": "1.0.0"
+    },
+    "X-KDE-ParentApp": "org.kde.plasmashell",
+    "X-JC372-DefaultOff": "true"
+}

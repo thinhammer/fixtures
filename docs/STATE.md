@@ -6,20 +6,20 @@ As of: 2026-11-27
 
 - **Agents 1.3.4** updates installed global mise agent CLIs tracking latest daily by default.
   General settings can disable updates. The widget installer and KDE CLI setup print the mise path.
-- **Pixel Voyage 2.1.0** is a standalone KDE Plasma 6 lock-screen wallpaper under
-  `wallpapers/pixel-voyage/`. A **Theme picker** in its settings chooses the space animation
-  (default) or one of five modernised classic screensavers: Matrix rain, starfield warp, flame,
-  Game of Life and plasma. The classic themes are drawn procedurally (no bitmaps), animate
-  continuously, and load no plates; measured in `kscreenlocker_greet --testing` here they run
-  ~261–279 MB versus ~294 MB for Space, with no QML errors. Space keeps its 96-second loop
-  (constellation barrage, Earth fracture, galaxy bursts, starship warp) and the Word setting
-  (empty shows the OS name and the time). Render ceilings were lowered (1536/1000 Space,
-  1280/900 classic) and the Nebula/Starship PNGs downscaled so the canvas texture stays small
-  on ultrawide panels; the Space footprint is ~294 MB versus ~242 MB for the default
-  `org.kde.image` greeter, so the wallpaper adds ~60 MB — the rest is the greeter's native-
-  resolution scene-graph target, shared by every lock-screen wallpaper and not reclaimable from
-  QML. DPMS blanking is not exposed to QML on this KDE build, so a screen-off pause can't be
-  wired here.
+- **Pixel Voyage 2.2.0** is a standalone KDE Plasma 6 lock-screen wallpaper under
+  `wallpapers/pixel-voyage/`. The 96-second space loop (constellation barrage, Earth
+  fracture, galaxy bursts, starship warp) keeps the Word setting (empty shows the OS
+  name and the time). Render ceilings were lowered (1536/1000) and the Nebula/Starship
+  PNGs downscaled so the canvas texture stays small on ultrawide panels; footprint ~294 MB
+  versus ~242 MB for the default `org.kde.image` greeter.
+- **Five classic screensaver wallpapers** (`wallpapers/matrix-rain`, `starfield`, `flame`,
+  `life`, `plasma`) each render their theme procedurally (no bitmaps), animate continuously,
+  and appear as **separate selectable wallpapers** in Screen Locking → Appearance, so the
+  theme picker is the wallpaper dropdown and each theme gets a live preview. Measured in
+  `kscreenlocker_greet --testing` they run ~247–262 MB with no QML errors. Two fixes were
+  needed to load in the greeter: WallpaperItem requires `import org.kde.plasma.plasmoid`
+  (missing it segfaulted in QObject::setParent), and the config `main.xml` must not have an
+  empty `<group>` (it crashed too) — each carries a dummy `Unused` entry.
 
 - **agents 1.0.0** loads in plasmawindowed and in the panel with no QML errors (Plasma 6.8.0, Omarchy, aarch64).
   - Shows usage meters and reset countdowns from Omarchy's records, with today's tokens, prompts and sessions.

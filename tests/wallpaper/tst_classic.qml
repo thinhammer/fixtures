@@ -2,11 +2,11 @@
 // screen size and never passes a non-finite number to the canvas.
 import QtQuick
 import QtTest
-import "../../wallpapers/pixel-voyage/contents/ui/Matrix.js" as Matrix
-import "../../wallpapers/pixel-voyage/contents/ui/Starfield.js" as Starfield
-import "../../wallpapers/pixel-voyage/contents/ui/Flame.js" as Flame
-import "../../wallpapers/pixel-voyage/contents/ui/Life.js" as Life
-import "../../wallpapers/pixel-voyage/contents/ui/Plasma.js" as Plasma
+import "../../wallpapers/matrix-rain/contents/ui/Matrix.js" as Matrix
+import "../../wallpapers/starfield/contents/ui/Starfield.js" as Starfield
+import "../../wallpapers/flame/contents/ui/Flame.js" as Flame
+import "../../wallpapers/life/contents/ui/Life.js" as Life
+import "../../wallpapers/plasma/contents/ui/Plasma.js" as Plasma
 
 TestCase {
     name: "ClassicThemes"

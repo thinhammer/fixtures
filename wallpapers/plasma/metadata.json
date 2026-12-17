@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "thinhammer"
+            }
+        ],
+        "Id": "com.github.jc372.plasma",
+        "Name": "Plasma",
+        "Description": "The classic sine plasma field, modernised and mapped through a smooth palette",
+        "Icon": "preferences-desktop-wallpaper",
+        "License": "MIT",
+        "Version": "1.0.0"
+    },
+    "X-KDE-ParentApp": "org.kde.plasmashell",
+    "X-JC372-DefaultOff": "true"
+}
