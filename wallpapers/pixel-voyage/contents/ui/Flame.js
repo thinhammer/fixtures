@@ -56,6 +56,11 @@ function ensure(width, height) {
     heat = new Float32Array(gw * gh)
     embers = []
     lastT = 0
+    // Pre-warm so the first frame (the chooser thumbnail) already shows a flame
+    // rather than an empty field.
+    seedBottom()
+    for (var i = 0; i < 12; i++)
+        step()
 }
 
 function seedBottom() {

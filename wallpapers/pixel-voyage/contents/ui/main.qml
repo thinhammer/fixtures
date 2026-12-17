@@ -121,7 +121,9 @@ WallpaperItem {
         onImageLoaded: requestPaint()
 
         onPaint: {
-            if (canvasSize.width < 42 || canvasSize.height < 24)
+            // The chooser renders a small live preview; keep drawing at tiny sizes
+            // instead of blanking.
+            if (canvasSize.width < 3 || canvasSize.height < 3)
                 return
             const ctx = getContext("2d")
             if (root.isSpace) {
@@ -130,8 +132,11 @@ WallpaperItem {
                     root.refreshWord()
                     wordCycle = cycle
                 }
-                // Leave the starship at its destination when the animation budget ends.
-                const phase = elapsed >= duration ? Scene.restPhase : elapsed % Scene.cycleLength
+                // The very first frame (what the preview thumbnail captures) shows the
+                // constellation + Earth phase rather than the empty opening black frame.
+                const phase = elapsed < 0.5
+                    ? 24
+                    : elapsed >= duration ? Scene.restPhase : elapsed % Scene.cycleLength
                 Scene.draw(ctx, canvasSize.width, canvasSize.height, phase, cycle, {
                     earth: isImageLoaded(plates.earth) ? plates.earth : "",
                     hole: isImageLoaded(plates.hole) ? plates.hole : "",
